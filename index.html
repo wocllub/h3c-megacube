@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  H3C LinSeer MegaCube × WASABI — 도입·견적 지원 프리미엄 3D 홍보 웹페이지 (v1)
+  제작일: 2026-12-23 · GitHub Pages 공개 배포 https://wocllub.github.io/h3c-megacube/
+
+  ■ 스펙 출처 (2026-12-23 교차 확인 · 할루시네이션 금지)
+    1) H3C 글로벌(EN): http://www.h3c.com/en/Products_and_Solutions/IntelligentTerminalProducts/MegaCube/
+    2) H3C 중국 공식 미니사이트(CN): https://www.h3c.com/cn/pub/minisite/202606/MegaCube/megacube/
+    · 영문/중문 표기가 다른 항목(USB 규격, Bluetooth, 소비전력 등)은 본문 각주 ①~⑥으로 병기.
+
+  ■ 문의처: 주식회사 와사비 (WASABI Co., Ltd) — 031-463-4275 · bw.lee@wasabiot.com
+    · 개인 휴대전화 등 비공개 연락처는 사용하지 않았습니다.
+  ■ 가격: 공식 가격이 확인되지 않아 금액을 표기하지 않았습니다. (모든 구성 "가격 미확정 · 견적 문의")
+
+  ■ 3D: assets/vendor/three.min.js (r128) + OrbitControls (로컬 번들, CDN 요청 없음)
+    · 실측 치수 150×150×50.5mm 비율(1 unit = 1cm)의 절차적 MegaCube 모델 — 공식 이미지 아님
+    · WebGL 미지원 시 CSS 폴백(.hero-fallback)으로 자동 전환 (html.no-webgl)
+    · 공개 API: window.MC3D (setPreset / setPresetInstant / pauseAutoRotate / setAutoRotate / selectPort / getState ...)
+  ============================================================================
+-->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>H3C LinSeer MegaCube | NVIDIA GB10 데스크톱 AI 슈퍼컴퓨터 — 주식회사 와사비</title>
+  <meta name="description" content="NVIDIA GB10 Grace Blackwell 슈퍼칩을 품은 H3C LinSeer MegaCube. 최대 1 PetaFLOP(FP4), 128GB LPDDR5x 통합 메모리, ConnectX-7 2×200G, 1.2kg. 단일 200B 추론·듀얼 405B 추론. 도입·견적 문의 주식회사 와사비." />
+  <meta name="theme-color" content="#060906" />
+  <meta property="og:title" content="H3C LinSeer MegaCube — 손바닥 위의 1 PetaFLOP" />
+  <meta property="og:description" content="NVIDIA GB10 Grace Blackwell · 128GB LPDDR5x 통합 메모리 · ConnectX-7 2×200G · 1.2kg. 단일 200B, 듀얼 405B 로컬 AI 추론. 도입·견적 문의 주식회사 와사비." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b130c'/%3E%3Cpath d='M32 12l19 11v18L32 52 13 41V23z' fill='none' stroke='%23a6e65c' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M13 23l19 11 19-11M32 34v18' fill='none' stroke='%238fd63a' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+<!-- ============================== HEADER ============================== -->
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="#hero" aria-label="H3C LinSeer MegaCube × WASABI 홈으로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34" role="img" aria-label="MegaCube 마크">
+          <defs>
+            <linearGradient id="bm" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c8f58e"/><stop offset="1" stop-color="#76b900"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="38" height="38" rx="11" fill="#0b130c" stroke="rgba(166,230,92,.45)"/>
+          <path d="M20 8 30.5 14.2V25.8L20 32 9.5 25.8V14.2Z" fill="none" stroke="url(#bm)" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M9.5 14.2 20 20.4l10.5-6.2M20 20.4V32" fill="none" stroke="#a6e65c" stroke-width="1.7" stroke-linejoin="round" opacity=".9"/>
+          <circle cx="20" cy="20.4" r="2.1" fill="#c8f58e"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">H3C <em>MegaCube</em></span>
+        <span class="brand-sub">LinSeer · <i>×</i> WASABI 지원</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#architecture">핵심 아키텍처</a>
+      <a href="#compare">구성 비교</a>
+      <a href="#specs">상세 스펙</a>
+      <a href="#scenarios">활용 시나리오</a>
+      <a href="#contact">도입 문의</a>
+    </nav>
+
+    <a class="btn btn-primary btn-sm header-cta" href="#contact">견적 문의</a>
+  </div>
+</header>
+
+<!-- ============================== HERO (3D) ============================== -->
+<section class="hero" id="hero" aria-label="H3C LinSeer MegaCube 소개">
+  <div class="hero-bg" aria-hidden="true"></div>
+
+  <div class="hero-3d" id="hero3d" data-preset="hero">
+    <canvas id="scene3d" aria-label="H3C LinSeer MegaCube 3D 모델. 드래그로 회전, 휠 또는 핀치로 확대·축소할 수 있습니다."></canvas>
+
+    <!-- 3D 앵커 라벨 (scene3d.js 가 위치를 갱신) -->
+    <div class="callouts" id="callouts" aria-hidden="true"></div>
+
+    <!-- 후면 포트 툴팁 -->
+    <div class="port-tip" id="portTip" role="status" aria-live="polite">
+      <div class="pt-kicker">REAR I/O · 후면 포트</div>
+      <h4 id="ptName"></h4>
+      <span class="pt-chip" id="ptChip"></span>
+      <p id="ptDesc"></p>
+      <p class="pt-note" id="ptNote"></p>
+      <div class="pt-pin">고정됨 — 빈 곳을 클릭하면 닫힙니다</div>
+    </div>
+
+    <!-- 후면 프리셋 전용 포트 목록 패널 -->
+    <aside class="port-panel" id="portPanel" aria-label="후면 포트 목록">
+      <h3>Rear I/O · 후면 포트</h3>
+      <p>3D 모델의 포트를 직접 클릭하거나, 아래 목록에서 선택해 설명을 확인하세요.</p>
+      <div class="port-list" id="portList"></div>
+    </aside>
+
+    <!-- WebGL / Three.js 미지원 시 CSS 폴백 -->
+    <div class="hero-fallback" id="heroFallback" aria-hidden="true">
+      <div class="css-cube-wrap">
+        <div class="css-cube">
+          <div class="face thin top"></div>
+          <div class="face thin bottom"></div>
+          <div class="face thin front"></div>
+          <div class="face thin back"></div>
+          <div class="face thin left"></div>
+          <div class="face thin right"></div>
+        </div>
+      </div>
+      <div class="hf-title">H3C LinSeer MegaCube · 150 × 150 × 50.5 mm · 1.2 kg</div>
+      <div class="hf-sub">이 브라우저에서는 3D 뷰어(WebGL)를 사용할 수 없어 정적 일러스트로 대신 표시합니다. 모든 스펙과 견적 문의는 아래에서 확인하실 수 있습니다.</div>
+    </div>
+
+    <!-- 3D HUD -->
+    <div class="hero-hud">
+      <div class="preset-bar" id="presetBar" role="group" aria-label="3D 카메라 시점 프리셋">
+        <button type="button" class="preset is-active" data-preset="hero" aria-pressed="true">3/4 뷰</button>
+        <button type="button" class="preset" data-preset="front" aria-pressed="false">정면</button>
+        <button type="button" class="preset" data-preset="rear" aria-pressed="false">후면 포트</button>
+        <button type="button" class="preset" data-preset="top" aria-pressed="false">상단/측면</button>
+        <button type="button" class="preset" data-preset="inner" aria-pressed="false">내부 아키텍처</button>
+        <button type="button" class="preset" data-preset="dual" aria-pressed="false">듀얼 200G 클러스터</button>
+        <span class="preset-sep" aria-hidden="true"></span>
+        <button type="button" class="preset preset-toggle" id="autoRotateBtn" aria-pressed="true" title="3D 자동 회전 켜기/끄기">자동 회전 <b>ON</b></button>
+      </div>
+      <p class="hud-hint" id="hudHint">드래그로 회전 · 휠/핀치로 확대 · 후면 포트 뷰에서 포트를 클릭하면 상세 설명이 열립니다</p>
+    </div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="pulse-dot"></span> H3C LINSEER MEGACUBE · NVIDIA GB10 GRACE BLACKWELL</p>
+      <h1>손바닥 위에 올린<br /><span class="grad">1 PetaFLOP</span><br />로컬 AI 슈퍼컴퓨터</h1>
+      <p class="lead">
+        NVIDIA <strong>GB10 Grace Blackwell 슈퍼칩</strong>을 품은 H3C LinSeer MegaCube.
+        <strong>128GB LPDDR5x 통합 메모리</strong>로 단일 기기에서 최대 <strong>200B 파라미터 추론</strong>과
+        <strong>70B 파인튜닝</strong>을, <strong>ConnectX-7 200G</strong>로 두 대를 이으면
+        <strong>405B급 모델 추론</strong>까지. NVIDIA DGX OS가 사전 설치되어 전원을 켜는 순간부터
+        프라이빗 AI 개발을 시작합니다.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#contact">견적 문의</a>
+        <a class="btn btn-ghost" href="#specs">상세 스펙 보기</a>
+      </div>
+      <dl class="hero-stats">
+        <div><dt>1<span>PFLOP</span></dt><dd>FP4 Tensor AI 성능 · 1,000 AI TOPS</dd></div>
+        <div><dt>128<span>GB</span></dt><dd>LPDDR5x 통합 메모리 · 273 GB/s</dd></div>
+        <div><dt>1.2<span>kg</span></dt><dd>150 × 150 × 50.5 mm</dd></div>
+        <div><dt>200<span>G</span></dt><dd>ConnectX-7 ×2 QSFP · 최대 405B</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-fade" aria-hidden="true"></div>
+</section>
+
+<main>
+
+<!-- ============================== 01 · ARCHITECTURE ============================== -->
+<section class="section" id="architecture">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow eyebrow-dark"><span class="num">01</span> · CORE ARCHITECTURE</p>
+      <h2>손바닥 크기 안에 들어간<br />데이터센터급 AI 아키텍처</h2>
+      <p>H3C LinSeer MegaCube는 <strong>NVIDIA GB10 Grace Blackwell 슈퍼칩</strong> 하나에 CPU·GPU·통합 메모리·200G 네트워킹을 응축했습니다. 4가지 핵심이 하나의 데스크톱을 로컬 AI 워크스테이션으로 만듭니다.</p>
+    </div>
+
+    <div class="arch-grid">
+      <article class="arch-card reveal">
+        <div class="arch-top">
+          <span class="arch-ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a6e65c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2.5"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>
+          </span>
+          <span class="arch-num">01</span>
+        </div>
+        <h3>NVIDIA GB10 Grace Blackwell <small>20코어 Arm + Blackwell GPU 통합 슈퍼칩</small></h3>
+        <p><b>20코어 Arm CPU</b>(10× Cortex-X925 + 10× Cortex-A725)와 <b>6,144 CUDA 코어</b> Blackwell GPU, 5세대 Tensor Core·4세대 RT Core를 하나의 패키지에 통합했습니다. 네이티브 FP4를 지원해 최대 <b>1 PetaFLOP</b>(1,000 AI TOPS)의 AI 성능을 냅니다.</p>
+        <div class="arch-specs"><span class="spec-chip">6,144 CUDA</span><span class="spec-chip">5th Gen Tensor</span><span class="spec-chip">4th Gen RT</span><span class="spec-chip">FP4</span></div>
+        <div class="arch-foot"><button type="button" class="arch-view" data-goto-preset="inner">내부 아키텍처 3D로 보기 →</button></div>
+      </article>
+
+      <article class="arch-card reveal">
+        <div class="arch-top">
+          <span class="arch-ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a6e65c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/><path d="M19 5l2 2-2 2M19 15l2 2-2 2"/></svg>
+          </span>
+          <span class="arch-num">02</span>
+        </div>
+        <h3>NVLink-C2C <small>CPU ↔ GPU 초저지연 인터커넥트</small></h3>
+        <p>CPU와 GPU를 잇는 NVLink-C2C는 <b>PCIe 5.0 대비 최대 5배 대역폭</b>의 초저지연 연결입니다. 그 위에서 128GB 통합 메모리를 CPU·GPU가 하나의 거대한 모델 컨테이너처럼 씁니다.</p>
+        <div class="arch-specs"><span class="spec-chip">최대 5× PCIe 5.0</span><span class="spec-chip">초저지연</span><span class="spec-chip">통합 주소 지정</span></div>
+        <div class="arch-foot"><button type="button" class="arch-view" data-goto-preset="inner">내부 아키텍처 3D로 보기 →</button></div>
+      </article>
+
+      <article class="arch-card reveal">
+        <div class="arch-top">
+          <span class="arch-ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a6e65c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 7V5M12 7V5M17 7V5M7 19v-2M12 19v-2M17 19v-2"/><path d="M7 12h2M11 12h2M15 12h2"/></svg>
+          </span>
+          <span class="arch-num">03</span>
+        </div>
+        <h3>128GB LPDDR5x 통합 메모리 <small>단일 200B 추론 · 70B 파인튜닝</small></h3>
+        <p>256-bit 버스, <b>273 GB/s</b> 대역폭의 128GB 통합 메모리. 단일 MegaCube에서 <b>최대 200B 파라미터 모델 추론</b>과 <b>최대 70B 모델 파인튜닝</b>(DeepSeek R1 70B 등)을 처리합니다.</p>
+        <div class="arch-specs"><span class="spec-chip">128GB</span><span class="spec-chip">256-bit</span><span class="spec-chip">273 GB/s</span><span class="spec-chip">200B 추론</span></div>
+        <div class="arch-foot"><button type="button" class="arch-view" data-goto-preset="inner">내부 아키텍처 3D로 보기 →</button></div>
+      </article>
+
+      <article class="arch-card reveal">
+        <div class="arch-top">
+          <span class="arch-ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a6e65c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8" width="7" height="8" rx="2"/><rect x="14.5" y="8" width="7" height="8" rx="2"/><path d="M9.5 12h5"/><path d="M11 9.8l1.5 2.2-1.5 2.2M13 9.8L11.5 12l1.5 2.2"/></svg>
+          </span>
+          <span class="arch-num">04</span>
+        </div>
+        <h3>ConnectX-7 2×200G <small>듀얼 캐스케이드로 405B까지</small></h3>
+        <p>ConnectX-7 스마트 NIC(<b>2× 200G QSFP</b>, RoCE 지원). 두 대의 MegaCube를 캐스케이드하면 <b>최대 405B 파라미터 모델</b>(Llama 3.1 405B 등) 추론까지 확장합니다.</p>
+        <div class="arch-specs"><span class="spec-chip">2× 200G QSFP</span><span class="spec-chip">RoCE</span><span class="spec-chip">듀얼 405B</span></div>
+        <div class="arch-foot"><button type="button" class="arch-view" data-goto-preset="dual">듀얼 200G 클러스터 3D로 보기 →</button></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 02 · COMPARE / CONFIG ============================== -->
+<section class="section section-alt" id="compare">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow eyebrow-dark"><span class="num">02</span> · SCALE-UP &amp; CONFIG</p>
+      <h2>1대면 200B, 2대면 405B.<br />우리 모델에 맞는 구성부터 고르세요</h2>
+      <p>H3C 공식 최대 지원 값을 기준으로 <strong>단일(1대)</strong>과 <strong>듀얼 캐스케이드(2대)</strong>를 비교하고, 모델 규모와 스토리지(1·2·4TB)를 골라 보세요. 선택한 구성은 견적 메일에 그대로 담깁니다.</p>
+    </div>
+
+    <div class="cmp-card reveal">
+      <div class="cmp-top">
+        <div class="cmp-tabs" role="tablist" aria-label="구성 모드 비교">
+          <button type="button" class="cmp-tab" role="tab" id="tabSingle" data-mode="single" aria-selected="true" aria-controls="panelSingle">단일 · 1대</button>
+          <button type="button" class="cmp-tab" role="tab" id="tabDual" data-mode="dual" aria-selected="false" aria-controls="panelDual">듀얼 캐스케이드 · 2대</button>
+        </div>
+        <p class="cmp-mode-note" id="cmpModeNote">선택: 단일 1대 — 최대 200B 추론 · 128GB 통합 메모리</p>
+      </div>
+
+      <div class="cmp-panels">
+        <article class="cmp-panel is-active" id="panelSingle" data-panel="single" role="tabpanel" aria-labelledby="tabSingle">
+          <div class="cmp-panel-head"><span class="cmp-badge">SINGLE</span><h3>MegaCube 1대</h3></div>
+          <div class="cmp-hero-num"><b>200B</b><span>최대 추론 파라미터 (공식)</span></div>
+          <div class="meter">
+            <div class="meter-row"><span>통합 메모리</span><b>128GB LPDDR5x · 273 GB/s</b></div>
+            <div class="meter-track"><div class="meter-fill" data-width="100" style="width:100%"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-row"><span>지원 파라미터 규모 (405B 기준)</span><b>49%</b></div>
+            <div class="meter-track"><div class="meter-fill" data-width="49" style="width:49%"></div></div>
+          </div>
+          <ul class="cmp-list">
+            <li><b>단일 기기 최대 200B 파라미터 추론</b> — 128GB 통합 메모리(256-bit · 273 GB/s)</li>
+            <li><b>최대 70B 모델 파인튜닝</b> — DeepSeek R1 70B 등 (영문 공식 페이지)</li>
+            <li><b>NVIDIA DGX OS</b>(Ubuntu 기반) 사전 설치 — PyTorch · TensorFlow · CUDA-X · NIM 호환</li>
+            <li>스토리지 <b>1TB / 2TB / 4TB</b> NVMe M.2 중 선택 (자체 암호화 기능)</li>
+          </ul>
+          <p class="cmp-note">한 대로 충분한 경우: 70B급 모델 파인튜닝, 200B 이하 모델 추론, 개인·팀 단위 개발 장비.</p>
+        </article>
+
+        <article class="cmp-panel" id="panelDual" data-panel="dual" role="tabpanel" aria-labelledby="tabDual">
+          <div class="cmp-panel-head"><span class="cmp-badge dual">DUAL CASCADE</span><h3>MegaCube 2대 · 200G 캐스케이드</h3></div>
+          <div class="cmp-hero-num"><b>405B</b><span>최대 추론 파라미터 (공식)</span></div>
+          <div class="meter">
+            <div class="meter-row"><span>통합 메모리 풀</span><b>256GB (128GB × 2)</b></div>
+            <div class="meter-track"><div class="meter-fill" data-width="100" style="width:100%"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-row"><span>지원 파라미터 규모 (405B 기준)</span><b>100%</b></div>
+            <div class="meter-track"><div class="meter-fill" data-width="100" style="width:100%"></div></div>
+          </div>
+          <ul class="cmp-list">
+            <li><b>2대 캐스케이드로 최대 405B 파라미터 추론</b> — Llama 3.1 405B, Qwen3 235B 등 (영문 공식)</li>
+            <li><b>2× 200G QSFP (ConnectX-7)</b> 연결 — RoCE 지원</li>
+            <li>각 노드에 동일한 <b>NVIDIA DGX OS</b>·풀스택 AI 환경</li>
+            <li>필요 구성: MegaCube 2대 + 200G 케이블·트랜시버 (견적 상담에서 확인)</li>
+          </ul>
+          <p class="cmp-note">405B급 모델 추론에는 2대 캐스케이드 구성이 필요합니다. (공식) 각 노드의 스토리지 용량은 1·2·4TB 중 따로 선택할 수 있습니다.</p>
+        </article>
+      </div>
+
+      <!-- 모델 규모 시뮬레이터 -->
+      <div class="sim">
+        <div class="sim-control">
+          <label for="modelSize">모델 파라미터 규모 시뮬레이터</label>
+          <div class="sim-value"><output id="modelSizeOut" for="modelSize">70B</output><span>파라미터 모델이라면?</span></div>
+          <input type="range" id="modelSize" min="7" max="500" step="1" value="70" aria-describedby="simResult" />
+          <div class="sim-scale" aria-hidden="true"><span>7B</span><span>70B</span><span>200B</span><span>405B</span><span>500B</span></div>
+        </div>
+        <div class="sim-result" id="simResult" role="status" aria-live="polite">
+          <div class="sim-verdict" id="simVerdict">단일 기기 가능</div>
+          <h4 id="simTitle"></h4>
+          <p id="simDesc"></p>
+        </div>
+      </div>
+
+      <!-- 스토리지 구성 선택 -->
+      <div class="config-block">
+        <div class="config-head">
+          <h3>스토리지 구성 선택</h3>
+          <p>1TB · 2TB · 4TB NVMe M.2 (자체 암호화 기능 지원) — 세 가지 용량 중 선택</p>
+        </div>
+        <div class="storage-grid" role="radiogroup" aria-label="스토리지 용량 선택">
+          <button type="button" class="storage-option" role="radio" data-storage="1TB" aria-checked="false">
+            <span class="st-radio" aria-hidden="true"></span>
+            <b>1TB<small>NVMe</small></b>
+            <span>NVMe M.2 · 자체 암호화(SED) 지원</span>
+            <span class="st-price">가격 미확정 · 견적 문의</span>
+          </button>
+          <button type="button" class="storage-option" role="radio" data-storage="2TB" aria-checked="false">
+            <span class="st-radio" aria-hidden="true"></span>
+            <b>2TB<small>NVMe</small></b>
+            <span>NVMe M.2 · 자체 암호화(SED) 지원</span>
+            <span class="st-price">가격 미확정 · 견적 문의</span>
+          </button>
+          <button type="button" class="storage-option" role="radio" data-storage="4TB" aria-checked="true">
+            <span class="st-radio" aria-hidden="true"></span>
+            <b>4TB<small>NVMe</small></b>
+            <span>NVMe M.2 · 자체 암호화(SED) 지원</span>
+            <span class="st-price">가격 미확정 · 견적 문의</span>
+          </button>
+        </div>
+
+        <div class="quote-strip">
+          <div>
+            <p class="qs-label">선택 구성 미리보기</p>
+            <p class="qs-summary" id="quoteSummary">H3C LinSeer MegaCube · <em>4TB NVMe M.2</em> · <em>단일 1대</em></p>
+            <p class="qs-note">금액은 페이지에 표시하지 않습니다 — 출하 모델·스토리지·수량에 따른 가격은 견적 상담에서 안내합니다.</p>
+          </div>
+          <div class="qs-actions">
+            <a class="btn btn-primary" id="quoteMailto" href="mailto:bw.lee@wasabiot.com">이 구성으로 견적 문의</a>
+            <a class="btn btn-ghost" href="#hero">3D로 다시 보기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 03 · SPECIFICATIONS ============================== -->
+<section class="section" id="specs">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow eyebrow-dark"><span class="num">03</span> · SPECIFICATIONS</p>
+      <h2>H3C LinSeer MegaCube<br />전체 상세 스펙</h2>
+      <p>H3C 글로벌(영문) 공식 제품 페이지와 H3C 중국 공식 미니사이트를 교차 확인해 정리했습니다. 두 출처의 표기가 다른 항목은 <strong>각주 ①~⑥</strong>으로 병기했으며, 확인이 필요한 항목은 그대로 표시했습니다.</p>
+    </div>
+
+    <div class="specs-card reveal">
+      <div class="specs-head">
+        <h3>LinSeer MegaCube — Product Specifications</h3>
+        <div class="specs-meta">
+          <span class="spec-chip">출처 확인 2026-12-23</span>
+          <span class="spec-chip">EN + CN 공식 교차 확인</span>
+        </div>
+      </div>
+
+      <div class="specs-cols">
+        <div class="spec-group">
+          <h4 class="spec-cat">프로세서 · AI</h4>
+          <dl class="spec-list">
+            <div class="spec-row"><dt>제품명</dt><dd><b>H3C LinSeer MegaCube</b></dd></div>
+            <div class="spec-row"><dt>아키텍처</dt><dd>NVIDIA Grace Blackwell</dd></div>
+            <div class="spec-row"><dt>CPU</dt><dd><b>20코어 Arm</b> — 10× Cortex-X925 + 10× Cortex-A725</dd></div>
+            <div class="spec-row"><dt>GPU</dt><dd><b>NVIDIA Blackwell GPU</b> (GB10 통합) — 6,144 CUDA 코어 · 5세대 Tensor Core(FP4·FP8) · 4세대 RT Core</dd></div>
+            <div class="spec-row"><dt>AI 성능</dt><dd><b>최대 1 PetaFLOP</b> (FP4 Tensor) · 1,000 AI TOPS<sup><a class="fn-ref" href="#fn4" aria-label="각주 4">④</a></sup></dd></div>
+          </dl>
+        </div>
+
+        <div class="spec-group">
+          <h4 class="spec-cat">메모리 · 스토리지</h4>
+          <dl class="spec-list">
+            <div class="spec-row"><dt>시스템 메모리</dt><dd><b>128GB LPDDR5x 통합 메모리</b>(통합 주소 지정) — 256-bit · 273 GB/s</dd></div>
+            <div class="spec-row"><dt>시스템 플래시</dt><dd>128M NAND Flash <small>영문 공식 페이지 표기</small></dd></div>
+            <div class="spec-row"><dt>스토리지</dt><dd><b>1TB / 2TB / 4TB NVMe M.2</b> — 자체 암호화 기능 지원 (3가지 용량 중 선택)</dd></div>
+          </dl>
+        </div>
+
+        <div class="spec-group">
+          <h4 class="spec-cat">네트워크 · 확장</h4>
+          <dl class="spec-list">
+            <div class="spec-row"><dt>이더넷</dt><dd>1× RJ-45, <b>10GbE</b></dd></div>
+            <div class="spec-row"><dt>NIC</dt><dd><b>ConnectX-7 Smart NIC</b> — 2× 200G QSFP, RoCE 지원</dd></div>
+            <div class="spec-row"><dt>확장 (듀얼)</dt><dd>ConnectX-7 200G로 <b>2대 캐스케이드 시 최대 405B 파라미터 모델 추론</b> — Llama 3.1 405B, Qwen3 235B 등<sup><a class="fn-ref" href="#fn5" aria-label="각주 5">⑤</a></sup></dd></div>
+          </dl>
+        </div>
+
+        <div class="spec-group">
+          <h4 class="spec-cat">연결 · 미디어</h4>
+          <dl class="spec-list">
+            <div class="spec-row"><dt>USB</dt><dd><b>4× USB Type-C, 최대 40Gb/s</b><sup><a class="fn-ref" href="#fn1" aria-label="각주 1">①</a></sup></dd></div>
+            <div class="spec-row"><dt>무선</dt><dd><b>Wi-Fi 7</b>(CN: 802.11be, 이론상 최대 46 Gbps) · <b>Bluetooth 5.4</b><sup><a class="fn-ref" href="#fn2" aria-label="각주 2">②</a></sup></dd></div>
+            <div class="spec-row"><dt>오디오 / 비디오</dt><dd>1× HDMI 2.1a</dd></div>
+            <div class="spec-row"><dt>미디어 처리</dt><dd>NVENC 1× · NVDEC 1× (하드웨어 영상 인코딩 / 디코딩)</dd></div>
+          </dl>
+        </div>
+
+        <div class="spec-group">
+          <h4 class="spec-cat">OS · 소프트웨어</h4>
+          <dl class="spec-list">
+            <div class="spec-row"><dt>OS</dt><dd><b>NVIDIA DGX OS</b> (Ubuntu 기반) 사전 설치</dd></div>
+            <div class="spec-row"><dt>소프트웨어 스택</dt><dd>PyTorch, TensorFlow, CUDA-X, MATLAB 등 호환 · NVIDIA NIM으로 MegaCube에 최적화된 모델 사용 가능. <small>프로덕션 배포를 위한 NVIDIA AI Enterprise(NVAIE)는 별도 라이선스가 필요합니다. (영문 공식)</small></dd></div>
+            <div class="spec-row"><dt>모델 지원</dt><dd><b>단일</b> — 최대 200B 추론 · 최대 70B 파인튜닝(DeepSeek R1 70B 등)<br /><b>듀얼</b> — 최대 405B 추론(Llama 3.1 405B, Qwen3 235B 등)<sup><a class="fn-ref" href="#fn6" aria-label="각주 6">⑥</a></sup></dd></div>
+          </dl>
+        </div>
+
+        <div class="spec-group">
+          <h4 class="spec-cat">크기 · 무게 · 전력</h4>
+          <dl class="spec-list">
+            <div class="spec-row"><dt>크기</dt><dd><b>150 (L) × 150 (W) × 50.5 (H) mm</b></dd></div>
+            <div class="spec-row"><dt>무게</dt><dd><b>1.2 kg</b></dd></div>
+            <div class="spec-row"><dt>소비전력</dt><dd><b>170W (EN) / 240W (CN)</b><sup><a class="fn-ref" href="#fn3" aria-label="각주 3">③</a></sup></dd></div>
+            <div class="spec-row"><dt>전원</dt><dd>표준 전원 어댑터 연결 — 별도 랙·데이터센터 없이 책상·실험실·현장에 배치</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="footnotes">
+        <h4>Footnotes · 출처 간 표기 차이 및 확인 사항</h4>
+        <ol>
+          <li id="fn1"><span class="fn-no">①</span><span><b>USB 규격 표기</b> — 영문 공식 페이지는 “USB 4 Type-C (up to 40Gb/s)”, 중국 미니사이트 스펙 표는 “USB 3.2 Type-C (최고 40Gb/s)”로 적고 있습니다. 공통점은 <b>Type-C 4포트 · 최대 40Gb/s</b>입니다. 출하 모델의 사양서로 최종 확인이 필요합니다.</span></li>
+          <li id="fn2"><span class="fn-no">②</span><span><b>Bluetooth 표기</b> — 영문·중문 스펙 표는 모두 5.4이며, 중국 미니사이트 상단 카드 일부에 5.3 표기가 있어 혼재합니다. 스펙 표 기준 5.4로 기재했습니다.</span></li>
+          <li id="fn3"><span class="fn-no">③</span><span><b>소비전력 표기</b> — 영문 공식 페이지 170W, 중국 미니사이트 240W로 다릅니다. 출하 모델과 전원 어댑터 기준에 따른 차이인지 확인이 필요합니다.</span></li>
+          <li id="fn4"><span class="fn-no">④</span><span><b>AI 성능 환산</b> — 1 PetaFLOP = 1,000 AI TOPS (FP4 Tensor 기준). 중국 스펙 표의 “Tensor 性能 1000 AI TOPS (1 petaflop)” 표기를 따랐습니다.</span></li>
+          <li id="fn5"><span class="fn-no">⑤</span><span><b>405B 지원 조건</b> — 최대 405B 파라미터 추론은 두 대를 ConnectX-7 200G로 캐스케이드한 구성 기준입니다. 단일 기기 최대는 200B입니다.</span></li>
+          <li id="fn6"><span class="fn-no">⑥</span><span><b>모델 예시</b> — 중국 미니사이트는 호환 모델 예시로 DeepSeek V4, Qwen3.6, Gemma4 등을 소개하고(2026-12-23 확인), 본 페이지는 영문 페이지에 명시된 DeepSeek R1 70B · Llama 3.1 405B · Qwen3 235B를 기준으로 표기했습니다. 실제 구동 가능 여부는 양자화·컨텍스트 길이·실행 엔진에 따라 달라집니다.</span></li>
+        </ol>
+        <p class="fn-src">
+          <b>공식 출처 (2026-12-23 확인)</b><br />
+          · H3C 영문 공식 제품 페이지 — <a href="http://www.h3c.com/en/Products_and_Solutions/IntelligentTerminalProducts/MegaCube/" target="_blank" rel="noopener">h3c.com/en/Products_and_Solutions/IntelligentTerminalProducts/MegaCube/</a><br />
+          · H3C 중국 공식 미니사이트 — <a href="https://www.h3c.com/cn/pub/minisite/202606/MegaCube/megacube/" target="_blank" rel="noopener">h3c.com/cn/pub/minisite/202606/MegaCube/megacube/</a><br />
+          · 본 페이지의 3D 모델은 실측 치수(150 × 150 × 50.5 mm)를 바탕으로 자체 제작한 절차적 일러스트이며, 실제 제품 외관·색상·포트 배치와 다를 수 있습니다. 대표 사진은 공식 자료로 별도 제공해 드립니다.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 04 · SCENARIOS ============================== -->
+<section class="section section-alt" id="scenarios">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow eyebrow-dark"><span class="num">04</span> · USE CASES</p>
+      <h2>책상 위에서 시작하는<br />네 가지 로컬 AI</h2>
+      <p>사무실 책상, 대학 실험실, 공장·의료 현장까지. 150mm 크기와 1.2kg 무게, 그리고 전 과정을 기기 안에서 처리하는 <strong>NVIDIA DGX OS 풀스택</strong>이 도입 환경을 넓힙니다.</p>
+    </div>
+
+    <div class="scene-grid">
+      <article class="scene-card reveal">
+        <span class="scene-tag">대학 · 연구실</span>
+        <span class="scene-ico" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a6e65c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5 12 5l9.5 4.5L12 14 2.5 9.5Z"/><path d="M6.5 11.5v4.2c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4.2"/><path d="M21.5 9.5v5"/></svg>
+        </span>
+        <h3>프로토타이핑 · 연구 데이터 과학</h3>
+        <p>모델을 개발·검증하고 데이터 과학 워크플로를 돌리는 데스크톱. 로컬에서 디버깅한 뒤 NVIDIA DGX Cloud나 데이터센터로 확장할 수 있습니다.</p>
+        <ul class="scene-pts">
+          <li>모델 개발·테스트·검증을 한 대에서 (EN: Prototyping)</li>
+          <li>128GB 통합 메모리 · 1 PetaFLOP FP4 병렬 처리 (EN: Data Science)</li>
+          <li>로컬 디버깅 → NVIDIA DGX Cloud·데이터센터 확장 (EN)</li>
+        </ul>
+      </article>
+
+      <article class="scene-card reveal">
+        <span class="scene-tag">사내 보안 AI 서버</span>
+        <span class="scene-ico" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a6e65c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8 7.5 9.5 4.3-1.5 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg>
+        </span>
+        <h3>데이터가 기기를 떠나지 않는 프라이빗 LLM</h3>
+        <p>모든 추론이 기기 안에서 이뤄집니다. 고객·환자·연구 데이터를 외부 클라우드에 올리지 않고 사내 전용 LLM 서버로 운영할 수 있습니다.</p>
+        <ul class="scene-pts">
+          <li>전 과정 로컬 추론 — 데이터 주권 확보 (CN)</li>
+          <li>금융·의료·공공 등 규제 산업의 분리·폐쇄망 배포 (CN)</li>
+          <li>1× 10GbE로 사내망 연결 · 70B 파인튜닝 데이터도 기기 내 처리</li>
+        </ul>
+      </article>
+
+      <article class="scene-card reveal">
+        <span class="scene-tag">개발팀 로컬 LLM</span>
+        <span class="scene-ico" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a6e65c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13"/></svg>
+        </span>
+        <h3>70B 파인튜닝 · 200B 추론 (듀얼 시 405B)</h3>
+        <p>개발팀이 함께 쓰는 로컬 LLM 워크스테이션. NVIDIA DGX OS에 PyTorch·TensorFlow·CUDA-X가 준비되어 있어 받자마자 파인튜닝과 추론 검증을 시작합니다.</p>
+        <ul class="scene-pts">
+          <li>DeepSeek R1 70B 파인튜닝·추론 지원 (EN)</li>
+          <li>단일 최대 200B 추론 · 듀얼 캐스케이드 시 최대 405B (EN)</li>
+          <li>PyTorch · TensorFlow · MATLAB · NVIDIA NIM 호환 (EN/CN)</li>
+        </ul>
+      </article>
+
+      <article class="scene-card reveal">
+        <span class="scene-tag">엣지 비전 · 추론</span>
+        <span class="scene-ico" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a6e65c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="12" height="11" rx="2"/><path d="m15 10.5 5.5-3v9l-5.5-3"/><circle cx="7.5" cy="10.5" r="1.2"/></svg>
+        </span>
+        <h3>현장에 두는 AI 추론 노드</h3>
+        <p>150mm 본체로 책상·랙·현장 어디에나. NVIDIA 엣지 프레임워크와 호환되어 로보틱스, 지능형 영상 분석, 의료 영상까지 현장 추론에 활용합니다.</p>
+        <ul class="scene-pts">
+          <li>NVIDIA Isaac(로보틱스) · Metropolis(영상 분석) · Holoscan(의료 영상) (EN)</li>
+          <li>NVENC 1× · NVDEC 1× 하드웨어 영상 인코딩/디코딩</li>
+          <li>영상·언어·데이터를 한 기기에서 병렬 처리하는 멀티모달 추론 (CN)</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 05 · CONTACT ============================== -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-main reveal">
+        <p class="eyebrow"><span class="pulse-dot"></span> 05 · CONTACT</p>
+        <h2>도입·견적 문의</h2>
+        <p>H3C LinSeer MegaCube의 도입과 견적은 <strong>주식회사 와사비</strong>가 지원합니다. 스토리지 구성(1·2·4TB)과 수량(단일·듀얼), 활용 목적을 알려주시면 구성에 맞춰 안내해 드립니다.</p>
+        <div class="want-list" aria-label="문의 시 알려주시면 좋은 정보">
+          <span>희망 스토리지 (1TB / 2TB / 4TB)</span>
+          <span>수량 (단일 1대 · 듀얼 2대)</span>
+          <span>활용 시나리오</span>
+          <span>도입 시기</span>
+          <span>설치 장소</span>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-primary" id="contactMailto" href="mailto:bw.lee@wasabiot.com">견적 메일 보내기</a>
+          <a class="btn btn-ghost" href="tel:0314634275">031-463-4275 전화</a>
+        </div>
+        <div class="contact-co">
+          <span class="co-mark" aria-hidden="true">WSB</span>
+          <div>
+            <b>주식회사 와사비 (WASABI Co., Ltd)</b>
+            <span>H3C LinSeer MegaCube 도입·견적 지원</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-card reveal">
+        <h3>Contact · 연락처</h3>
+        <dl class="contact-dl">
+          <div class="contact-row"><dt>전화</dt><dd><a href="tel:0314634275">031-463-4275</a></dd></div>
+          <div class="contact-row"><dt>이메일</dt><dd><a href="mailto:bw.lee@wasabiot.com">bw.lee@wasabiot.com</a><button type="button" class="copy-mini" data-copy="bw.lee@wasabiot.com" aria-label="이메일 주소 복사">복사</button></dd></div>
+          <div class="contact-row"><dt>웹사이트</dt><dd><a href="https://www.wasabiot.com" target="_blank" rel="noopener">www.wasabiot.com</a></dd></div>
+          <div class="contact-row"><dt>주소</dt><dd>경기도 안양시 동안구 학의로 282 (관양동, 금강펜테리움 IT타워) B동 1519호 <span class="muted">(우편번호 14056)</span></dd></div>
+          <div class="contact-row"><dt>팩스</dt><dd>031-463-4274</dd></div>
+        </dl>
+        <p class="contact-foot-note">메일 문의 시 위 구성 선택기에서 고른 <b>스토리지 용량</b>과 <b>단일 / 듀얼 모드</b>가 메일 본문에 자동으로 들어갑니다. 가격은 공급 시점·구성에 따라 달라질 수 있어 페이지에 표시하지 않으며, 견적 상담으로 안내합니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 <b>주식회사 와사비 (WASABI Co., Ltd)</b> · 경기도 안양시 동안구 학의로 282, 금강펜테리움 IT타워 B동 1519호 · TEL 031-463-4275 · FAX 031-463-4274<br />
+        H3C, LinSeer, NVIDIA, GB10, Grace Blackwell, NVLink, ConnectX, DGX는 각 사의 상표입니다. 본 페이지의 3D 모델은 실측 치수 기반 자체 제작 일러스트이며 실제 제품 외관과 다를 수 있습니다.</p>
+      <div class="footer-links">
+        <a href="#architecture">핵심 아키텍처</a>
+        <a href="#compare">구성 비교</a>
+        <a href="#specs">상세 스펙</a>
+        <a href="https://www.wasabiot.com" target="_blank" rel="noopener">wasabiot.com</a>
+        <a href="#top">맨 위로 ↑</a>
+      </div>
+    </div>
+  </footer>
+</section>
+
+</main>
+
+<script src="assets/vendor/three.min.js"></script>
+<script>
+  // three.js 로드에 성공한 경우에만 OrbitControls 를 동기 로드 (미지원·실패 환경에서 오류 방지 → scene3d.js 가 CSS 폴백으로 전환)
+  if (window.THREE) { document.write('<script src="assets/vendor/OrbitControls.js"><\/script>'); }
+</script>
+<script src="assets/data.js"></script>
+<script src="assets/scene3d.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
