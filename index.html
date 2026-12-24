@@ -12,7 +12,8 @@
     · 영문/중문 표기가 다른 항목(USB 규격, Bluetooth, 소비전력 등)은 본문 각주 ①~⑦으로 병기.
 
   ■ 실사 사진: 2026-12-24 봉우님 직접 촬영(전면 · 후면 포트 · 패키지 · 언박싱) → assets/photos/
-    · 원본 보존, 배경만 다크 비네트로 다듬음(AI 편집 없음 — 제품 형태·글자 훼손 금지)
+    · 원본 보존, 장비 이외의 배경(바닥·박스 주변·벽면)은 정밀 알파 마스크로 제거한 투명 누끼 WebP(#060906 스튜디오 배경 위에 표시). AI 편집 없음 — 제품 형태·글자 그대로 유지
+    · 생성 스크립트: tools/make_cutouts.py (원본 attachments/2026-12-24/ → assets/photos/*.webp)
 
   ■ 문의처: 주식회사 와사비 (WASABI Co., Ltd) — 031-463-4275 · bw.lee@wasabiot.com
     · 개인 휴대전화 등 비공개 연락처는 사용하지 않았습니다.
@@ -94,10 +95,7 @@
     <div class="photo-stage" id="photoStage">
       <figure class="photo-slide is-active" data-slide="photo-front">
         <div class="photo-frame">
-          <picture>
-            <source srcset="assets/photos/front-hero.webp" type="image/webp" />
-            <img src="assets/photos/front-hero.jpg" width="1400" height="1094" alt="H3C LinSeer MegaCube 실물 전면 — 샴페인 골드 아노다이징 알루미늄 섀시, 사다리꼴 타공 그릴 중앙 H3C 양각, 상단 좌측 LinSeer MegaCube 각인, 블랙 H3C 패키지 박스 위에 놓인 모습" />
-          </picture>
+          <img src="assets/photos/front-hero.webp" width="1200" height="658" alt="H3C LinSeer MegaCube 실물 전면 — 샴페인 골드 아노다이징 알루미늄 섀시, 사다리꼴 타공 그릴 중앙 H3C 양각, 상단 좌측 LinSeer MegaCube 각인 (배경 제거 누끼)" />
         </div>
         <figcaption class="photo-cap">
           <span class="pc-badge">REAL PHOTO · 2026-12-24</span>
@@ -107,10 +105,7 @@
       </figure>
       <figure class="photo-slide" data-slide="photo-rear">
         <div class="photo-frame">
-          <picture>
-            <source srcset="assets/photos/rear-ports.webp" type="image/webp" />
-            <img src="assets/photos/rear-ports.jpg" width="1400" height="894" alt="H3C LinSeer MegaCube 실물 후면 — 상단 전체 수직 루버 통풍구, 좌측부터 전원 버튼, 전원 Type-C(번개), USB 20G·DP Type-C 3개, HDMI, 10G RJ45, QSFP 2개" loading="lazy" />
-          </picture>
+          <img src="assets/photos/rear-ports.webp" width="960" height="608" alt="H3C LinSeer MegaCube 실물 후면 — 상단 전체 수직 루버 통풍구, 좌측부터 전원 버튼, 전원 Type-C(번개), USB 20G·DP Type-C 3개, HDMI, 10G RJ45, QSFP 2개 (배경 제거 누끼)" loading="lazy" />
         </div>
         <figcaption class="photo-cap">
           <span class="pc-badge">REAL PHOTO · REAR I/O</span>
@@ -120,15 +115,12 @@
       </figure>
       <figure class="photo-slide" data-slide="photo-package">
         <div class="photo-frame">
-          <picture>
-            <source srcset="assets/photos/package-box.webp" type="image/webp" />
-            <img src="assets/photos/package-box.jpg" width="1200" height="1111" alt="H3C LinSeer MegaCube 패키지 — H3C LinSeer MegaCube 로고가 인쇄된 블랙 박스, 비닐 포장된 전원 케이블, 박스에 인쇄된 제품 이미지" loading="lazy" />
-          </picture>
+          <img src="assets/photos/package-box.webp" width="940" height="913" alt="H3C LinSeer MegaCube 패키지 — 금색 H3C LinSeer MegaCube 로고와 제품 이미지가 인쇄된 블랙 박스 (배경 제거 누끼)" loading="lazy" />
         </div>
         <figcaption class="photo-cap">
           <span class="pc-badge">REAL PHOTO · PACKAGE</span>
-          <b>패키지 구성 — 본체 · 전원 케이블 · 박스</b>
-          <span>H3C LinSeer MegaCube 로고 패키지 박스와 비닐 포장된 전원 케이블</span>
+          <b>패키지 박스 — H3C LinSeer MegaCube</b>
+          <span>금색 H3C LinSeer MegaCube 로고와 제품 이미지가 인쇄된 블랙 패키지 박스</span>
         </figcaption>
       </figure>
     </div>
@@ -530,16 +522,13 @@
     <div class="section-head reveal">
       <p class="eyebrow eyebrow-dark"><span class="num">04</span> · REAL PHOTO GALLERY</p>
       <h2>실물 언박싱 &amp; 포트 실사 갤러리</h2>
-      <p>2026년 12월 24일 직접 촬영한 <strong>H3C LinSeer MegaCube 실물 사진</strong>입니다. 출하 모델의 <strong>샴페인 골드 섀시</strong>, 전면 타공 그릴, 후면 포트 구성을 크게 확인하세요. 사진은 원본에서 배경만 어둡게 다듬었으며 제품 형태와 글자(<b>H3C</b>, <b>LinSeer MegaCube</b>, 후면 포트 라벨)는 손대지 않았습니다.</p>
+      <p>2026년 12월 24일 직접 촬영한 <strong>H3C LinSeer MegaCube 실물 사진</strong>입니다. 출하 모델의 <strong>샴페인 골드 섀시</strong>, 전면 타공 그릴, 후면 포트 구성을 크게 확인하세요. 장비 이외의 배경(바닥·박스 주변·벽면)은 모두 제거해 다크 스튜디오 배경 위에 본체만 띄웠으며, 제품 형태와 글자(<b>H3C</b>, <b>LinSeer MegaCube</b>, 후면 포트 라벨)는 손대지 않았습니다.</p>
     </div>
 
     <div class="gallery-grid">
       <figure class="gallery-card gc-front reveal">
-        <button type="button" class="gc-media zoomable" data-zoom="assets/photos/front-hero.jpg" data-zoom-alt="H3C LinSeer MegaCube 실물 전면 확대">
-          <picture>
-            <source srcset="assets/photos/front-hero.webp" type="image/webp" />
-            <img src="assets/photos/front-hero.jpg" width="1400" height="1094" loading="lazy" alt="H3C LinSeer MegaCube 실물 전면 — 샴페인 골드 섀시, 사다리꼴 타공 그릴 중앙 H3C 양각, 상단 좌측 LinSeer MegaCube 각인" />
-          </picture>
+        <button type="button" class="gc-media zoomable" data-zoom="assets/photos/front-hero.webp" data-zoom-alt="H3C LinSeer MegaCube 실물 전면 확대">
+          <img src="assets/photos/front-hero.webp" width="1200" height="658" loading="lazy" alt="H3C LinSeer MegaCube 실물 전면 — 샴페인 골드 섀시, 사다리꼴 타공 그릴 중앙 H3C 양각, 상단 좌측 LinSeer MegaCube 각인" />
           <span class="gc-zoom" aria-hidden="true">＋ 확대</span>
         </button>
         <figcaption>
@@ -549,33 +538,27 @@
           <ul class="gc-points">
             <li>사다리꼴 타공 그릴 · 중앙 H3C 양각</li>
             <li>상단 좌측 LinSeer MegaCube 각인</li>
-            <li>블랙 H3C 패키지 박스 위 전시 컷</li>
+            <li>바닥·주변 사물 없이 본체만 남긴 누끼 컷</li>
           </ul>
         </figcaption>
       </figure>
 
       <figure class="gallery-card gc-package reveal">
-        <button type="button" class="gc-media zoomable" data-zoom="assets/photos/package-box.jpg" data-zoom-alt="H3C LinSeer MegaCube 패키지 확대">
-          <picture>
-            <source srcset="assets/photos/package-box.webp" type="image/webp" />
-            <img src="assets/photos/package-box.jpg" width="1200" height="1111" loading="lazy" alt="H3C LinSeer MegaCube 패키지 — H3C LinSeer MegaCube 로고가 인쇄된 블랙 박스와 비닐 포장된 전원 케이블" />
-          </picture>
+        <button type="button" class="gc-media zoomable" data-zoom="assets/photos/package-box.webp" data-zoom-alt="H3C LinSeer MegaCube 패키지 확대">
+          <img src="assets/photos/package-box.webp" width="940" height="913" loading="lazy" alt="H3C LinSeer MegaCube 패키지 — 금색 H3C LinSeer MegaCube 로고와 제품 이미지가 인쇄된 블랙 박스" />
           <span class="gc-zoom" aria-hidden="true">＋ 확대</span>
         </button>
         <figcaption>
           <span class="gc-tag">PACKAGE · 패키지 구성</span>
           <b>본체 · 전원 케이블 · 패키지 박스</b>
-          <p>H3C LinSeer MegaCube 로고가 금색으로 인쇄된 블랙 박스와 비닐 포장된 전원 케이블입니다. 박스 전면에는 제품 사진이 함께 인쇄되어 있습니다.</p>
+          <p>H3C LinSeer MegaCube 로고가 금색으로 인쇄된 블랙 박스입니다. 박스 전면에는 제품 사진이 함께 인쇄되어 있으며, 상단 케이블 비닐과 바닥·주변 배경은 제거했습니다.</p>
           <div class="gc-chips"><span>본체 ×1</span><span>전원 케이블 ×1</span><span>패키지 박스 ×1</span></div>
         </figcaption>
       </figure>
 
       <figure class="gallery-card gc-rear reveal">
-        <button type="button" class="gc-media zoomable" data-zoom="assets/photos/rear-ports.jpg" data-zoom-alt="H3C LinSeer MegaCube 실물 후면 포트 확대">
-          <picture>
-            <source srcset="assets/photos/rear-ports.webp" type="image/webp" />
-            <img src="assets/photos/rear-ports.jpg" width="1400" height="894" loading="lazy" alt="H3C LinSeer MegaCube 실물 후면 — 상단 전체 수직 루버 통풍구, 좌측부터 전원 버튼, 전원 Type-C(번개), USB 20G·DP Type-C 3개, HDMI, 10G RJ45, QSFP 2개" />
-          </picture>
+        <button type="button" class="gc-media zoomable" data-zoom="assets/photos/rear-ports.webp" data-zoom-alt="H3C LinSeer MegaCube 실물 후면 포트 확대">
+          <img src="assets/photos/rear-ports.webp" width="960" height="608" loading="lazy" alt="H3C LinSeer MegaCube 실물 후면 — 상단 전체 수직 루버 통풍구, 좌측부터 전원 버튼, 전원 Type-C(번개), USB 20G·DP Type-C 3개, HDMI, 10G RJ45, QSFP 2개" />
           <span class="gc-zoom" aria-hidden="true">＋ 확대</span>
         </button>
         <figcaption>
@@ -595,11 +578,8 @@
       </figure>
 
       <figure class="gallery-card gc-unboxing reveal">
-        <button type="button" class="gc-media zoomable" data-zoom="assets/photos/unboxing-film.jpg" data-zoom-alt="H3C LinSeer MegaCube 보호필름 언박싱 확대">
-          <picture>
-            <source srcset="assets/photos/unboxing-film.webp" type="image/webp" />
-            <img src="assets/photos/unboxing-film.jpg" width="1200" height="833" loading="lazy" alt="H3C LinSeer MegaCube 언박싱 — 상단 보호필름이 부착된 샴페인 골드 본체, 전면 타공 그릴과 LinSeer MegaCube 각인" />
-          </picture>
+        <button type="button" class="gc-media zoomable" data-zoom="assets/photos/unboxing-film.webp" data-zoom-alt="H3C LinSeer MegaCube 보호필름 언박싱 확대">
+          <img src="assets/photos/unboxing-film.webp" width="1080" height="610" loading="lazy" alt="H3C LinSeer MegaCube 언박싱 — 상단 보호필름이 부착된 샴페인 골드 본체, 전면 타공 그릴과 LinSeer MegaCube 각인" />
           <span class="gc-zoom" aria-hidden="true">＋ 확대</span>
         </button>
         <figcaption>

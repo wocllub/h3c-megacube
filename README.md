@@ -4,12 +4,12 @@ H3C **LinSeer MegaCube**(NVIDIA GB10 Grace Blackwell) 데스크톱 AI 슈퍼컴�
 실물 사진 쇼케이스(히어로 기본 뷰)와 Three.js 기반 인터랙티브 3D 모델(샴페인 골드 실사 반영), 후면 포트 뷰, 내부 아키텍처 개념도, 듀얼 200G 클러스터 프리셋, 통합 메모리(64GB/128GB)·스토리지(1/2/4TB) 선택기 → 견적 메일 자동 구성, 상세 스펙 표(각주 ①~⑦ 포함), 실물 언박싱·포트 실사 갤러리를 제공합니다.
 
 - **라이브 사이트**: https://wocllub.github.io/h3c-megacube/
-- **기술 구성**: 정적 HTML / CSS / JavaScript, Three.js r128 + OrbitControls (로컬 번들, 외부 CDN 요청 없음), Pretendard(로컬 woff2), 실사 사진 WebP + JPEG(`assets/photos/`)
+- **기술 구성**: 정적 HTML / CSS / JavaScript, Three.js r128 + OrbitControls (로컬 번들, 외부 CDN 요청 없음), Pretendard(로컬 woff2), 실사 사진 투명 누끼 WebP + PNG(`assets/photos/`)
 - **스펙 출처**:
   - [H3C 글로벌(EN)](http://www.h3c.com/en/Products_and_Solutions/IntelligentTerminalProducts/MegaCube/)
   - [H3C 중국 공식 미니사이트(CN)](https://www.h3c.com/cn/pub/minisite/202606/MegaCube/megacube/)
   - [H3C Intelligent Terminals 공식(PINVOU) MegaCube](https://pinvou.com/en/megacube.html) · [Technical Specifications](https://pinvou.com/en/specs.html)
-- **실사 사진**: 2026-12-24 직접 촬영(전면 · 후면 포트 · 패키지 · 보호필름 언박싱). 원본에서 배경만 다크 비네트로 다듬었으며(AI 편집 없음), 제품 형태·글자는 원본 그대로입니다.
+- **실사 사진**: 2026-12-24 직접 촬영(전면 · 후면 포트 · 패키지 · 보호필름 언박싱). 바닥·박스 주변·벽면 등 장비 이외의 배경은 정밀 알파 마스크로 제거한 **투명 누끼**(AI 편집 없음 — 로고·각인·포트 라벨 픽셀 그대로)이며, 다크 스튜디오 배경(#060906) 위에 앰비언트 글로우·드롭섀도우와 함께 표시됩니다.
 - 영문/중문 표기가 다른 항목(USB 규격, Bluetooth, 소비전력 등)과 실물 후면 라벨과의 차이는 페이지 각주 ①~⑦에 병기했습니다.
 
 ## 주요 구성
