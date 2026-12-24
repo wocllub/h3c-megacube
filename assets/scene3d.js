@@ -1,11 +1,14 @@
 /* ============================================================================
-   H3C LinSeer MegaCube — Three.js 인터랙티브 3D (v1)
+   H3C LinSeer MegaCube — Three.js 인터랙티브 3D (v2 · 2026-12-24 실물 사진 기준)
    · r128 + OrbitControls (assets/vendor, 로컬 번들)
    · 절차적 MegaCube 모델: 실측 150 × 150 × 50.5 mm (1 unit = 1 cm)
-       전면: 벌집 통풍 그릴 · 상단: 원형 브러시드 플레이트 · 후면: 10GbE RJ-45,
-       2×200G QSFP, HDMI 2.1a, 4×USB Type-C, 전원 입력 (모두 공식 스펙 기반 배치)
+       섀시: 샴페인 골드 아노다이징 알루미늄
+       전면: 사다리꼴 타공 그릴 + 중앙 H3C 양각 · 상단 좌측 'LinSeer MegaCube' 각인
+       후면(실사 38625 기준, 좌→우): 전원 버튼 · ⚡ 전원 Type-C · USB 20G/DP Type-C ×3 ·
+             HDMI · 10G RJ-45 · QSFP ×2, 상단 전체 수직 루버 통풍구
    · 프리셋: hero(3/4) / front(정면) / rear(후면 포트) / top(상단·측면) /
              inner(내부 아키텍처 개념도) / dual(듀얼 200G 클러스터)
+   · data-mode="photo"(실사 쇼케이스)일 때는 렌더 루프를 멈추고, 3D 탭 전환 시 재개
    · WebGL 미지원 또는 라이브러리 로드 실패 시 html.no-webgl + CSS 폴백
    ========================================================================== */
 (function () {
@@ -112,11 +115,11 @@
     var c = makeCanvas(512, 256);
     var g = c.getContext('2d');
     var grd = g.createLinearGradient(0, 0, 0, 256);
-    grd.addColorStop(0.0, '#9aa7b1');
-    grd.addColorStop(0.30, '#5d6b62');
-    grd.addColorStop(0.50, '#38472f');
-    grd.addColorStop(0.62, '#182016');
-    grd.addColorStop(1.0, '#040605');
+    grd.addColorStop(0.0, '#bbb6a6');
+    grd.addColorStop(0.30, '#7c7768');
+    grd.addColorStop(0.50, '#4b473c');
+    grd.addColorStop(0.62, '#1d1b17');
+    grd.addColorStop(1.0, '#050505');
     g.fillStyle = grd; g.fillRect(0, 0, 512, 256);
     // 소프트박스 반사 (금속 하이라이트)
     g.fillStyle = 'rgba(255,255,255,0.95)'; g.fillRect(48, 34, 160, 42);
@@ -130,10 +133,10 @@
   }
   scene.environment = makeEnvTexture();
 
-  var hemi = new THREE.HemisphereLight(0xd6e6ff, 0x0a1008, 0.5);
+  var hemi = new THREE.HemisphereLight(0xefe9d8, 0x0a0d08, 0.58);
   scene.add(hemi);
 
-  var keyLight = new THREE.DirectionalLight(0xffffff, 1.9);
+  var keyLight = new THREE.DirectionalLight(0xfff8ea, 2.0);
   keyLight.position.set(15, 27, 19);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.set(1024, 1024);
@@ -144,16 +147,16 @@
   scene.add(keyLight);
   scene.add(keyLight.target);
 
-  var rimLight = new THREE.DirectionalLight(0x9be04a, 1.15);
+  var rimLight = new THREE.DirectionalLight(0x9be04a, 0.95);
   rimLight.position.set(-17, 9, -15);
   scene.add(rimLight);
 
-  // 후면 포트 뷰를 위한 쿨톤 리어 필
-  var rearFill = new THREE.DirectionalLight(0xdfe9ff, 0.85);
+  // 후면 포트 뷰를 위한 웜톤 리어 필
+  var rearFill = new THREE.DirectionalLight(0xf2ecdc, 0.95);
   rearFill.position.set(5, 7, -26);
   scene.add(rearFill);
 
-  var coolLight = new THREE.DirectionalLight(0xbfe4ff, 0.5);
+  var coolLight = new THREE.DirectionalLight(0xf0ead8, 0.4);
   coolLight.position.set(-12, 6, 22);
   scene.add(coolLight);
 
@@ -177,45 +180,98 @@
   var glowTex = makeGlowTexture('rgba(225,255,175,1)', 'rgba(143,214,58,0.42)');
   var floorGlowTex = makeGlowTexture('rgba(150,220,70,0.30)', 'rgba(90,140,40,0.045)');
 
-  function makeHexGrilleTexture() {
-    var c = makeCanvas(1024, 256);
+  // 전면 사다리꼴 타공 그릴 + 중앙 H3C 양각 — 평면 14.0 × 3.9 cm
+  function makeFrontGrilleTexture() {
+    var W = 1024, H = 286;
+    var c = makeCanvas(W, H);
     var g = c.getContext('2d');
-    var bg = g.createLinearGradient(0, 0, 0, 256);
-    bg.addColorStop(0, '#1d2225'); bg.addColorStop(0.5, '#15191c'); bg.addColorStop(1, '#0f1214');
-    g.fillStyle = bg; g.fillRect(0, 0, 1024, 256);
+    // 프레임(샴페인 골드) 베이스
+    var bg = g.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#d3bc85');
+    bg.addColorStop(0.28, '#c2a970');
+    bg.addColorStop(0.72, '#b0955d');
+    bg.addColorStop(1, '#c9b078');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
 
-    var R = 12.5;
-    var hw = Math.sqrt(3) * R;          // 육각 가로 폭
-    var vpitch = 1.5 * R;
-    var rows = Math.ceil(256 / vpitch) + 1;
-    var cols = Math.ceil(1024 / hw) + 2;
+    // 외곽 프레임 베벨
+    g.strokeStyle = 'rgba(255,244,214,0.55)'; g.lineWidth = 5;
+    roundRect(g, 6, 6, W - 12, H - 12, 26); g.stroke();
+    g.strokeStyle = 'rgba(70,52,22,0.55)'; g.lineWidth = 4;
+    roundRect(g, 12, 12, W - 24, H - 24, 22); g.stroke();
+
+    // 사다리꼴 리세스 (위가 좁고 아래가 넓은 사다리꼴)
+    function trapPath(inset) {
+      var tX = 138 + inset, tY = 34 + inset * 0.6;
+      var bX = 44 + inset, bY = H - 34 - inset * 0.6;
+      var r = 26;
+      g.beginPath();
+      g.moveTo(tX + r, tY);
+      g.lineTo(W - tX - r, tY);
+      g.quadraticCurveTo(W - tX, tY, W - tX + 2, tY + r);
+      g.lineTo(W - bX + 2, bY - r);
+      g.quadraticCurveTo(W - bX + 2, bY, W - bX - r + 4, bY);
+      g.lineTo(bX + r, bY);
+      g.quadraticCurveTo(bX, bY, bX - 2, bY - r);
+      g.lineTo(tX - 2, tY + r);
+      g.quadraticCurveTo(tX, tY, tX + r, tY);
+      g.closePath();
+    }
+    g.save();
+    trapPath(0);
+    g.shadowColor = 'rgba(40,26,6,0.55)'; g.shadowBlur = 14; g.shadowOffsetY = 4;
+    g.fillStyle = '#8f7747'; g.fill();
+    g.restore();
+    g.save();
+    trapPath(6);
+    g.fillStyle = '#211a10'; g.fill();
+    g.restore();
+
+    // 타공 구멍 (클리핑: 사다리꼴 내부)
+    g.save();
+    trapPath(14);
+    g.clip();
+    var gbg = g.createLinearGradient(0, 40, 0, H - 40);
+    gbg.addColorStop(0, '#2b2216'); gbg.addColorStop(0.5, '#1b150d'); gbg.addColorStop(1, '#241c10');
+    g.fillStyle = gbg; g.fillRect(0, 0, W, H);
+
+    var pitchX = 13.2, pitchY = 11.4, R = 4.1;
+    var rows = Math.ceil(H / pitchY) + 2;
+    var cols = Math.ceil(W / pitchX) + 2;
     for (var row = 0; row < rows; row++) {
-      var cy = row * vpitch + 2;
-      var off = (row % 2) ? hw / 2 : 0;
+      var cy = 26 + row * pitchY;
+      var off = (row % 2) ? pitchX / 2 : 0;
       for (var col = -1; col < cols; col++) {
-        var cx = col * hw + off;
-        // 벌집 구멍
-        g.beginPath();
-        for (var i = 0; i < 6; i++) {
-          var a = Math.PI / 6 + i * Math.PI / 3;
-          var px = cx + Math.cos(a) * (R - 1.7);
-          var py = cy + Math.sin(a) * (R - 1.7);
-          if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
-        }
-        g.closePath();
-        var hg = g.createRadialGradient(cx, cy, 0.5, cx, cy, R);
-        hg.addColorStop(0, '#010202');
-        hg.addColorStop(0.8, '#050708');
-        hg.addColorStop(1, '#0b0e10');
-        g.fillStyle = hg; g.fill();
-        g.strokeStyle = 'rgba(190,210,220,0.10)'; g.lineWidth = 1; g.stroke();
+        var cx = col * pitchX + off;
+        var hg = g.createRadialGradient(cx - 0.8, cy - 0.8, 0.4, cx, cy, R);
+        hg.addColorStop(0, '#030202'); hg.addColorStop(0.75, '#0a0806'); hg.addColorStop(1, '#1a140c');
+        g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fillStyle = hg; g.fill();
+        g.beginPath(); g.arc(cx, cy, R + 0.4, Math.PI * 0.15, Math.PI * 0.85);
+        g.strokeStyle = 'rgba(240,214,150,0.32)'; g.lineWidth = 1; g.stroke();
       }
     }
-    // 패널 테두리
-    g.strokeStyle = 'rgba(200,215,225,0.22)'; g.lineWidth = 4;
-    roundRect(g, 5, 5, 1014, 246, 20); g.stroke();
-    g.strokeStyle = 'rgba(0,0,0,0.65)'; g.lineWidth = 6;
-    roundRect(g, 11, 11, 1002, 234, 16); g.stroke();
+    // 중앙 H3C 플레이트 + 양각 H3C
+    var pw = 168, ph = 62, px0 = W / 2 - pw / 2, py0 = H / 2 - ph / 2 + 2;
+    g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 8; g.shadowOffsetY = 2;
+    var pg = g.createLinearGradient(0, py0, 0, py0 + ph);
+    pg.addColorStop(0, '#d9c188'); pg.addColorStop(0.5, '#c4aa70'); pg.addColorStop(1, '#9f8550');
+    g.fillStyle = pg;
+    roundRect(g, px0, py0, pw, ph, 8); g.fill();
+    g.shadowColor = 'transparent';
+    g.strokeStyle = 'rgba(70,52,22,0.5)'; g.lineWidth = 2;
+    roundRect(g, px0, py0, pw, ph, 8); g.stroke();
+
+    g.font = '900 44px "Pretendard Variable", Pretendard, "Arial Black", sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = 'rgba(255,246,215,0.7)';
+    g.fillText('H3C', W / 2 + 1.5, py0 + ph / 2 + 2.5);
+    g.fillStyle = '#5c4923';
+    g.fillText('H3C', W / 2, py0 + ph / 2 + 1);
+    g.restore();
+
+    g.save();
+    trapPath(0);
+    g.strokeStyle = 'rgba(255,240,205,0.55)'; g.lineWidth = 2.5; g.stroke();
+    g.restore();
 
     var t = new THREE.CanvasTexture(c);
     t.encoding = THREE.sRGBEncoding;
@@ -231,9 +287,11 @@
     if (opts.bg) { g.fillStyle = opts.bg; g.fillRect(0, 0, w, h); } else { g.clearRect(0, 0, w, h); }
     g.font = (opts.weight || 700) + ' ' + (opts.size || 44) + 'px "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif';
     g.fillStyle = opts.color || '#aab4b8';
-    g.textAlign = 'center';
+    g.textAlign = opts.align === 'left' ? 'left' : 'center';
     g.textBaseline = 'middle';
-    if (opts.spacing) {
+    if (opts.align === 'left') {
+      g.fillText(text, opts.padX || 6, h / 2 + 2);
+    } else if (opts.spacing) {
       // 자간을 살짝 벌려 브랜드 각인 느낌
       var total = 0, i;
       for (i = 0; i < text.length; i++) total += g.measureText(text[i]).width + opts.spacing;
@@ -253,72 +311,105 @@
     return t;
   }
 
-  function makeBrushedTexture() {
-    var c = makeCanvas(512, 512);
-    var g = c.getContext('2d');
-    var bg = g.createRadialGradient(256, 256, 10, 256, 256, 260);
-    bg.addColorStop(0, '#565d62'); bg.addColorStop(0.65, '#42484c'); bg.addColorStop(1, '#2c3134');
-    g.fillStyle = bg; g.fillRect(0, 0, 512, 512);
-    var seed = 7;
-    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-    for (var i = 0; i < 1100; i++) {
-      var rad = rnd() * 255;
-      g.beginPath();
-      var a0 = rnd() * Math.PI * 2;
-      g.arc(256, 256, rad, a0, a0 + 0.15 + rnd() * 0.8);
-      g.strokeStyle = 'rgba(255,255,255,' + (0.012 + rnd() * 0.04) + ')';
-      g.lineWidth = 1 + rnd() * 1.2;
-      g.stroke();
-    }
-    g.beginPath(); g.arc(256, 256, 226, 0, Math.PI * 2);
-    g.strokeStyle = 'rgba(0,0,0,0.4)'; g.lineWidth = 4; g.stroke();
-    var t = new THREE.CanvasTexture(c);
-    t.encoding = THREE.sRGBEncoding;
-    t.anisotropy = MAX_ANISO;
-    return t;
-  }
-
-  // 후면 패널 텍스처 — 평면 13.6 × 4.4 cm (중심 0, 반폭 6.8 / 반높이 2.2)
+  // 후면 패널 텍스처 — 평면 14.4 × 4.6 cm (중심 0, 반폭 7.2 / 반높이 2.3)
+  // 실사 사진(38625) 기준: 상단 전체 폭 수직 루버, 하단 라벨(⏻ · ⚡ · USB 20G · DP · HDMI · 10G · QSFP)
   function makeRearPanelTexture() {
-    var c = makeCanvas(1024, 330);
+    var W = 1024, H = 328;
+    var c = makeCanvas(W, H);
     var g = c.getContext('2d');
-    function u(px) { return (px + 6.8) / 13.6 * 1024; }
-    function v(y) { return (1 - (y + 2.2) / 4.4) * 330; }
-    function cm(val) { return val / 13.6 * 1024; }   // 가로 cm → px
-    var bg = g.createLinearGradient(0, 0, 0, 330);
-    bg.addColorStop(0, '#14171a'); bg.addColorStop(0.5, '#0d1012'); bg.addColorStop(1, '#0a0c0e');
-    g.fillStyle = bg; g.fillRect(0, 0, 1024, 330);
+    function u(cm) { return (cm + 7.2) / 14.4 * W; }
+    function v(cm) { return (1 - (cm + 2.3) / 4.6) * H; }
 
-    // 외곽 프레임
-    g.strokeStyle = 'rgba(210,225,235,0.14)'; g.lineWidth = 3;
-    roundRect(g, 5, 5, 1014, 320, 22); g.stroke();
+    var bg = g.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#c8b078');
+    bg.addColorStop(0.30, '#b79c63');
+    bg.addColorStop(0.72, '#a98e57');
+    bg.addColorStop(1, '#8f7645');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
 
-    // 하단 배기 슬롯
-    for (var row = 0; row < 2; row++) {
-      var yy = v(-1.42 - row * 0.3);
-      for (var i = 0; i < 44; i++) {
-        var px0 = u(-6.0) + i * cm(0.275);
-        g.fillStyle = 'rgba(2,3,4,0.9)';
-        roundRect(g, px0, yy - cm(0.07), cm(0.17), cm(0.17), 4); g.fill();
-        g.strokeStyle = 'rgba(200,220,230,0.07)'; g.lineWidth = 1; g.stroke();
-      }
+    var seed = 11;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (var i = 0; i < 260; i++) {
+      var yy = rnd() * H;
+      g.strokeStyle = 'rgba(255,245,220,' + (0.02 + rnd() * 0.05) + ')';
+      g.lineWidth = 1;
+      g.beginPath(); g.moveTo(0, yy); g.lineTo(W, yy); g.stroke();
     }
 
-    // 포트 라벨
-    g.font = '700 17px "Pretendard Variable", Pretendard, sans-serif';
-    g.fillStyle = 'rgba(170,190,175,0.72)';
-    g.textAlign = 'center'; g.textBaseline = 'middle';
-    var yLab = v(-0.52);
-    g.fillText('QSFP 200G ×2', u(-3.35), yLab);
-    g.fillText('10GbE', u(0.45), yLab);
-    g.fillText('HDMI 2.1a', u(2.05), yLab);
-    g.fillText('USB-C ×4', u(3.9), yLab);
-    g.fillText('DC IN', u(5.62), yLab);
-    // 라벨 소제목
-    g.font = '600 13px "Pretendard Variable", Pretendard, sans-serif';
-    g.fillStyle = 'rgba(143,214,58,0.75)';
-    g.fillText('CONNECTX-7 · RoCE', u(-3.35), v(-0.84));
-    g.fillText('REAR I/O', u(0), v(1.82));
+    // 상단 수직 루버 통풍구 (y = +2.12 → -0.12 cm)
+    var lvTop = v(2.12), lvBot = v(-0.12), lvH = lvBot - lvTop;
+    g.fillStyle = 'rgba(70,52,22,0.35)';
+    roundRect(g, u(-7.05), lvTop - 4, u(7.05) - u(-7.05), lvH + 8, 8); g.fill();
+    var slotN = 38;
+    var x0 = u(-6.95), x1 = u(6.95);
+    var pitch = (x1 - x0) / slotN;
+    for (var s = 0; s < slotN; s++) {
+      var sx = x0 + s * pitch + pitch * 0.22;
+      var sw = pitch * 0.56;
+      var sg = g.createLinearGradient(0, lvTop, 0, lvBot);
+      sg.addColorStop(0, '#070605'); sg.addColorStop(0.55, '#12100c'); sg.addColorStop(1, '#1c1710');
+      g.fillStyle = sg;
+      roundRect(g, sx, lvTop, sw, lvH, Math.min(5, sw / 2)); g.fill();
+      g.fillStyle = 'rgba(255,238,200,0.22)';
+      roundRect(g, sx + sw - 1.4, lvTop + 2, 1.4, lvH - 4, 1); g.fill();
+      g.fillStyle = 'rgba(0,0,0,0.45)';
+      g.fillRect(sx, lvTop, sw, 3);
+    }
+    g.fillStyle = 'rgba(255,244,214,0.55)';
+    g.fillRect(u(-7.05), lvTop - 5, u(7.05) - u(-7.05), 2);
+
+    // 하단 포트 패널 (살짝 어두운 리세스)
+    var pTop = v(-0.30);
+    var pg = g.createLinearGradient(0, pTop, 0, H);
+    pg.addColorStop(0, 'rgba(120,100,60,0.55)'); pg.addColorStop(0.2, 'rgba(168,144,89,0.25)'); pg.addColorStop(1, 'rgba(110,90,50,0.55)');
+    g.fillStyle = pg; g.fillRect(0, pTop, W, H - pTop);
+    g.fillStyle = 'rgba(60,44,18,0.55)'; g.fillRect(0, pTop, W, 2.5);
+    g.fillStyle = 'rgba(255,244,214,0.35)'; g.fillRect(0, pTop + 2.5, W, 1.5);
+
+    function label(text, cm, ycm, size) {
+      g.font = '700 ' + (size || 15) + 'px "Pretendard Variable", Pretendard, Arial, sans-serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = 'rgba(30,22,8,0.55)';
+      g.fillText(text, u(cm) + 1, v(ycm) + 1.2);
+      g.fillStyle = 'rgba(248,240,216,0.95)';
+      g.fillText(text, u(cm), v(ycm));
+    }
+    function line(x1c, y1c, x2c, y2c) {
+      g.strokeStyle = 'rgba(248,240,216,0.85)'; g.lineWidth = 1.6;
+      g.beginPath(); g.moveTo(u(x1c), v(y1c)); g.lineTo(u(x2c), v(y2c)); g.stroke();
+    }
+
+    // ⏻ 전원 버튼 기호 (px = -5.65)
+    (function () {
+      var cx = u(-5.65), cy = v(-0.42), r = 5.2;
+      g.strokeStyle = 'rgba(248,240,216,0.9)'; g.lineWidth = 1.6;
+      g.beginPath(); g.arc(cx, cy, r, -Math.PI * 0.32, Math.PI * 1.32); g.stroke();
+      g.beginPath(); g.moveTo(cx, cy - r - 2.5); g.lineTo(cx, cy + 1); g.stroke();
+    })();
+
+    // ⚡ 전원 Type-C 기호 (px = -4.91)
+    (function () {
+      var cx = u(-4.91), cy = v(-0.42);
+      g.fillStyle = 'rgba(248,240,216,0.92)';
+      g.beginPath();
+      g.moveTo(cx + 1.5, cy - 6.5); g.lineTo(cx - 4, cy + 0.6); g.lineTo(cx - 0.4, cy + 0.6);
+      g.lineTo(cx - 1.8, cy + 6.5); g.lineTo(cx + 4.2, cy - 1.2); g.lineTo(cx + 0.4, cy - 1.2);
+      g.closePath(); g.fill();
+    })();
+
+    // USB 20G 브래킷 (px = -4.42 ~ -2.44, 위쪽) · DP 브래킷 (아래쪽)
+    line(-4.42, -0.58, -4.42, -0.42); line(-4.42, -0.42, -4.00, -0.42);
+    line(-2.44, -0.58, -2.44, -0.42); line(-2.44, -0.42, -2.86, -0.42);
+    label('USB 20G', -3.43, -0.42, 14);
+    line(-4.42, -1.40, -4.42, -1.66); line(-4.42, -1.66, -4.00, -1.66);
+    line(-2.44, -1.40, -2.44, -1.66); line(-2.44, -1.66, -2.86, -1.66);
+    label('DP', -3.43, -1.76, 14);
+
+    label('HDMI', -1.13, -0.42, 14);
+    label('10G', 0.65, -0.42, 14);
+    label('QSFP', 4.12, -0.42, 14);
+
+    g.fillStyle = 'rgba(255,244,214,0.35)'; g.fillRect(0, H - 3, W, 2);
 
     var t = new THREE.CanvasTexture(c);
     t.encoding = THREE.sRGBEncoding;
@@ -390,7 +481,7 @@
     g.fillStyle = 'rgba(166,230,92,0.12)';
     roundRect(g, 64, 860, 896, 100, 18); g.fill();
     g.fillStyle = '#dff3cf'; g.font = '700 28px "Pretendard Variable", Pretendard, sans-serif';
-    g.fillText('1 PFLOP FP4  ·  128GB LPDDR5x  ·  273 GB/s', 512, 922);
+    g.fillText('1 PFLOP FP4  ·  64GB/128GB LPDDR5x  ·  273 GB/s', 512, 922);
 
     var t = new THREE.CanvasTexture(c);
     t.encoding = THREE.sRGBEncoding;
@@ -482,18 +573,18 @@
     var shell = new THREE.Group();
     unit.add(shell);
 
+    // 샴페인 골드 아노다이징 알루미늄 (실사 사진 38624·38625 색상 기준)
     var mats = {
-      chassis: new THREE.MeshStandardMaterial({ color: 0x25292c, metalness: 0.92, roughness: 0.36, envMapIntensity: 1.1 }),
-      plate: new THREE.MeshStandardMaterial({ color: 0x2c3134, metalness: 0.92, roughness: 0.26, envMapIntensity: 1.2 }),
-      portMetal: new THREE.MeshStandardMaterial({ color: 0xb6bcc1, metalness: 1.0, roughness: 0.28, envMapIntensity: 1.1 }),
-      portDark: new THREE.MeshStandardMaterial({ color: 0x050607, metalness: 0.25, roughness: 0.85 }),
+      chassis: new THREE.MeshStandardMaterial({ color: 0xb89d64, metalness: 0.86, roughness: 0.37, envMapIntensity: 1.15 }),
+      plate: new THREE.MeshStandardMaterial({ color: 0xc2a970, metalness: 0.88, roughness: 0.30, envMapIntensity: 1.2 }),
+      portMetal: new THREE.MeshStandardMaterial({ color: 0xc3bca8, metalness: 1.0, roughness: 0.30, envMapIntensity: 1.1 }),
+      portDark: new THREE.MeshStandardMaterial({ color: 0x050505, metalness: 0.25, roughness: 0.85 }),
+      buttonDark: new THREE.MeshStandardMaterial({ color: 0x050505, metalness: 0.05, roughness: 0.9, envMapIntensity: 0.3 }),
       foot: new THREE.MeshStandardMaterial({ color: 0x0a0c0d, metalness: 0.1, roughness: 0.85 }),
-      grille: new THREE.MeshStandardMaterial({ map: texts.grille, metalness: 0.55, roughness: 0.5, bumpMap: texts.grille, bumpScale: 0.025 }),
-      brushed: new THREE.MeshStandardMaterial({ map: texts.brushed, metalness: 0.9, roughness: 0.3, envMapIntensity: 1.15 }),
-      rearPanel: new THREE.MeshStandardMaterial({ map: texts.rearPanel, metalness: 0.6, roughness: 0.48 }),
-      labelFront: new THREE.MeshStandardMaterial({ map: texts.frontLabel, transparent: true, metalness: 0.2, roughness: 0.6, depthWrite: false }),
-      labelTop: new THREE.MeshStandardMaterial({ map: texts.topLabel, transparent: true, metalness: 0.2, roughness: 0.6, depthWrite: false }),
-      accent: new THREE.MeshBasicMaterial({ color: 0xb9f36a })
+      goldPin: new THREE.MeshStandardMaterial({ color: 0xd9b45c, metalness: 1.0, roughness: 0.32 }),
+      grille: new THREE.MeshStandardMaterial({ map: texts.grille, metalness: 0.62, roughness: 0.42, envMapIntensity: 1.05 }),
+      rearPanel: new THREE.MeshStandardMaterial({ map: texts.rearPanel, metalness: 0.66, roughness: 0.42, envMapIntensity: 1.0 }),
+      labelTop: new THREE.MeshStandardMaterial({ map: texts.topLabel, transparent: true, metalness: 0.35, roughness: 0.55, depthWrite: false })
     };
 
     /* --- 섀시 (라운드 사각주를 압출 후 정확히 15 × 5.05 × 15 로 정규화) --- */
@@ -520,51 +611,32 @@
       shell.add(f);
     });
 
-    /* --- 전면: 벌집 통풍 그릴 + 각인 + LED --- */
-    var grille = new THREE.Mesh(new THREE.PlaneGeometry(13.4, 3.45), mats.grille);
-    grille.position.set(0, 0.2, DIM.d / 2 + 0.008);
+    /* --- 전면: 사다리꼴 타공 그릴 + 중앙 H3C 양각 (실사 38624) --- */
+    var grille = new THREE.Mesh(new THREE.PlaneGeometry(14.0, 3.91), mats.grille);
+    grille.position.set(0, -0.05, DIM.d / 2 + 0.012);
     shell.add(grille);
 
-    var frontLabel = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 0.36), mats.labelFront);
-    frontLabel.position.set(0, -2.02, DIM.d / 2 + 0.012);
-    shell.add(frontLabel);
-
-    var led = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.1, 0.04), mats.accent);
-    led.position.set(5.55, -2.02, DIM.d / 2 + 0.014);
-    shell.add(led);
-    var ledGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xd6ff9a, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
-    ledGlow.scale.set(1.5, 1.5, 1);
-    ledGlow.position.set(5.55, -2.02, DIM.d / 2 + 0.12);
-    shell.add(ledGlow);
-    unit.userData.ledGlow = ledGlow;
-
-    /* --- 상단: 원형 브러시드 플레이트 + 각인 --- */
-    var disc = new THREE.Mesh(new THREE.CircleGeometry(5.05, 72), mats.brushed);
-    disc.rotation.x = -Math.PI / 2;
-    disc.position.set(0, DIM.h / 2 + 0.012, -0.1);
-    disc.receiveShadow = true;
-    shell.add(disc);
-
-    var discRing = new THREE.Mesh(
-      new THREE.RingGeometry(5.05, 5.2, 72),
-      new THREE.MeshStandardMaterial({ color: 0x14181a, metalness: 0.8, roughness: 0.5 })
-    );
-    discRing.rotation.x = -Math.PI / 2;
-    discRing.position.set(0, DIM.h / 2 + 0.016, -0.1);
-    shell.add(discRing);
-
-    var topLabel = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 0.42), mats.labelTop);
+    /* --- 상단: 좌측 'LinSeer MegaCube' 각인 (실사 38624) --- */
+    var topLabel = new THREE.Mesh(new THREE.PlaneGeometry(5.5, 0.55), mats.labelTop);
     topLabel.rotation.x = -Math.PI / 2;
-    topLabel.position.set(0, DIM.h / 2 + 0.02, 6.1);
+    topLabel.position.set(-3.4, DIM.h / 2 + 0.02, 6.2);
     shell.add(topLabel);
 
-    /* --- 후면 패널 --- */
-    var rearPanel = new THREE.Mesh(new THREE.PlaneGeometry(13.6, 4.4), mats.rearPanel);
+    /* --- 후면 패널 (실사 38625: 상단 루버 + 하단 라벨) --- */
+    var rearPanel = new THREE.Mesh(new THREE.PlaneGeometry(14.4, 4.6), mats.rearPanel);
     rearPanel.rotation.y = Math.PI;
     rearPanel.position.set(0, 0, -(DIM.d / 2) - 0.012);
     shell.add(rearPanel);
 
-    /* --- 후면 포트 (unit local: x = -px → 뒤에서 볼 때 오른쪽이 +px) --- */
+    // 후면 하단 플랜지(받침 립) — 실사 사진의 돌출된 하단 골드 립
+    var lip = new THREE.Mesh(new THREE.BoxGeometry(14.6, 0.16, 0.55), mats.plate);
+    lip.position.set(0, -(DIM.h / 2) - 0.06, -(DIM.d / 2) - 0.18);
+    lip.receiveShadow = true;
+    shell.add(lip);
+
+    /* --- 후면 포트 (실사 38625 좌→우: 전원 버튼 · ⚡ Type-C · USB 20G/DP Type-C ×3 · HDMI · 10G RJ45 · QSFP ×2) ---
+       unit local: x = -px → 뒤에서 볼 때 오른쪽이 +px */
+    var PORT_Y = -1.05;
     function box(w, h, d, mat, x, y, z) {
       var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
       m.position.set(x, y, z);
@@ -575,41 +647,36 @@
     var zb = -(DIM.d / 2);
     function qsfp(px) {
       var x = -px;
-      box(2.5, 1.15, 0.62, mats.portMetal, x, 0.42, zb - 0.22);
-      box(2.04, 0.64, 0.68, mats.portDark, x, 0.42, zb - 0.27);
-      box(2.3, 0.06, 0.05, mats.accent, x, 0.42 - 0.53, zb - 0.54);
-      // 케이지 상단 그립 라인
-      box(2.34, 0.08, 0.66, mats.portMetal, x, 0.42 + 0.53, zb - 0.23);
+      box(1.82, 0.90, 0.52, mats.portMetal, x, PORT_Y, zb - 0.20);
+      box(1.58, 0.68, 0.56, mats.portDark, x, PORT_Y, zb - 0.24);
+      box(1.66, 0.06, 0.56, mats.portMetal, x, PORT_Y + 0.44, zb - 0.22);
+      box(1.66, 0.05, 0.58, mats.portMetal, x, PORT_Y - 0.44, zb - 0.22);
     }
-    qsfp(-4.75); qsfp(-1.95);
+    qsfp(3.19); qsfp(5.04);
 
-    // RJ-45 10GbE
-    box(1.72, 1.45, 0.5, mats.portMetal, -0.45, 0.42, zb - 0.18);
-    box(1.24, 0.98, 0.55, mats.portDark, -0.45, 0.42, zb - 0.21);
-    box(0.16, 0.1, 0.03, new THREE.MeshBasicMaterial({ color: 0xa6e65c }), -0.45 - 0.56, 0.42 + 0.62, zb - 0.45);
-    box(0.16, 0.1, 0.03, new THREE.MeshBasicMaterial({ color: 0xe7c46a }), -0.45 + 0.56, 0.42 + 0.62, zb - 0.45);
+    // RJ-45 10GbE (금색 핀 8개)
+    box(1.02, 0.78, 0.30, mats.portMetal, -0.65, PORT_Y, zb - 0.14);
+    box(0.78, 0.56, 0.34, mats.portDark, -0.65, PORT_Y, zb - 0.16);
+    for (var pin = 0; pin < 8; pin++) {
+      box(0.045, 0.20, 0.05, mats.goldPin, -0.65 - 0.28 + pin * 0.08, PORT_Y - 0.10, zb - 0.32);
+    }
 
-    // HDMI 2.1a
-    box(1.45, 0.66, 0.34, mats.portMetal, -2.05, 0.42, zb - 0.1);
-    box(1.1, 0.34, 0.38, mats.portDark, -2.05, 0.42, zb - 0.12);
+    // HDMI
+    box(1.30, 0.46, 0.22, mats.portMetal, 1.13, PORT_Y, zb - 0.10);
+    box(1.06, 0.26, 0.26, mats.portDark, 1.13, PORT_Y, zb - 0.12);
 
-    // USB Type-C ×4 (2 × 2)
-    [-3.9 - 0.46, -3.9 + 0.46].forEach(function (x) {
-      [0.42 + 0.24, 0.42 - 0.24].forEach(function (y) {
-        box(0.68, 0.3, 0.2, mats.portMetal, x, y, zb - 0.07);
-        box(0.52, 0.15, 0.23, mats.portDark, x, y, zb - 0.09);
-      });
-    });
+    // Type-C 세로 포트 (실사: 세로 방향 타원형) — 전원(⚡) 1개 + USB 20G/DP 3개
+    function typeC(px) {
+      var x = -px;
+      box(0.34, 0.90, 0.14, mats.portMetal, x, PORT_Y, zb - 0.06);
+      box(0.18, 0.70, 0.18, mats.portDark, x, PORT_Y, zb - 0.08);
+    }
+    typeC(-4.91); typeC(-4.17); typeC(-3.43); typeC(-2.69);
 
-    // 전원 입력 (원형 DC 잭)
-    var dcOuter = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.34, 32), mats.portMetal);
-    dcOuter.rotation.x = Math.PI / 2;
-    dcOuter.position.set(-5.62, 0.42, zb - 0.14);
-    shell.add(dcOuter);
-    var dcInner = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.06, 24), mats.portDark);
-    dcInner.rotation.x = Math.PI / 2;
-    dcInner.position.set(-5.62, 0.42, zb - 0.32);
-    shell.add(dcInner);
+    // 전원 버튼 (검은 캡슐형, 실사 좌측 끝 · px = -5.65 → world x = -px = +5.65)
+    // 뒤에서 볼 때 화면 왼쪽 = world +x, 오른쪽 = world -x
+    box(0.60, 1.10, 0.08, mats.portMetal, 5.65, PORT_Y, zb - 0.02);
+    box(0.52, 1.02, 0.16, mats.buttonDark, 5.65, PORT_Y, zb - 0.06);
 
     /* --- 히트 박스 (레이캐스트 전용, 클론 제외) --- */
     var hitMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
@@ -638,13 +705,12 @@
   }
 
   function buildTextures() {
-    texts.grille = makeHexGrilleTexture();
+    texts.grille = makeFrontGrilleTexture();
     texts.rearPanel = makeRearPanelTexture();
-    texts.brushed = makeBrushedTexture();
     texts.gb10 = makeGB10Texture();
     texts.pcb = makePcbTexture();
-    texts.frontLabel = makeTextPlateTexture('H3C  ·  LINSEER  MEGACUBE', { w: 1024, h: 80, size: 40, spacing: 5, color: 'rgba(215,228,224,0.72)', weight: 700 });
-    texts.topLabel = makeTextPlateTexture('LinSeer MegaCube', { w: 1024, h: 96, size: 52, spacing: 2, color: 'rgba(205,220,214,0.68)', weight: 700 });
+    // 상단 좌측 각인 — 실사 사진처럼 왼쪽 정렬, 진한 브론즈 톤
+    texts.topLabel = makeTextPlateTexture('LinSeer MegaCube', { w: 1024, h: 102, size: 92, color: 'rgba(74,60,30,0.96)', weight: 600, align: 'left', padX: 8 });
     texts.cx7 = makeTextPlateTexture('ConnectX-7', { w: 512, h: 192, size: 84, color: '#d7e8cf', weight: 800 });
     texts.lp = makeTextPlateTexture('LPDDR5x', { w: 512, h: 160, size: 92, color: 'rgba(190,215,190,0.8)', weight: 700 });
   }
@@ -829,12 +895,12 @@
     { group: 'inner', pos: new THREE.Vector3(-3.0, -0.7, -3.35), text: 'Grace CPU', sub: '20코어 Arm (X925 + A725)' },
     { group: 'inner', pos: new THREE.Vector3(3.0, -0.7, -3.35), text: 'Blackwell GPU', sub: '6,144 CUDA · 5세대 Tensor' },
     { group: 'inner', pos: new THREE.Vector3(0, -0.72, 5.3), text: 'NVLink-C2C', sub: 'PCIe 5.0 대비 최대 5× 대역폭', muted: true },
-    { group: 'inner', pos: new THREE.Vector3(4.9, -1.12, 3.3), text: '128GB LPDDR5x 통합 메모리', sub: '256-bit · 273 GB/s · 단일 최대 200B 추론' },
-    { group: 'inner', pos: new THREE.Vector3(0, -1.1, -6.1), text: 'ConnectX-7 Smart NIC', sub: '2× 200G QSFP · RoCE · 듀얼 최대 405B', muted: true },
+    { group: 'inner', pos: new THREE.Vector3(4.9, -1.12, 3.3), text: '64GB / 128GB LPDDR5x 통합 메모리', sub: '256-bit · 273 GB/s · 옵션 2가지 (단일 최대 200B 추론은 128GB 기준)' },
+    { group: 'inner', pos: new THREE.Vector3(0, -1.1, -6.1), text: 'ConnectX-7 Smart NIC', sub: '2× 200G QSFP · RoCE · 듀얼 최대 405B(128GB×2)', muted: true },
     // 듀얼 200G 클러스터
-    { group: 'dual', pos: new THREE.Vector3(UNIT_X_DUAL, 3.4, 0.6), text: 'MegaCube #1', sub: '128GB · 단일 최대 200B 추론' },
-    { group: 'dual', pos: new THREE.Vector3(-UNIT_X_DUAL, 3.4, 0.6), text: 'MegaCube #2', sub: '128GB · 단일 최대 200B 추론' },
-    { group: 'dual', pos: new THREE.Vector3(0, 9.6, -12.6), text: '200G ×2 캐스케이드', sub: 'ConnectX-7 · RoCE · 최대 405B 추론', strong: true }
+    { group: 'dual', pos: new THREE.Vector3(UNIT_X_DUAL, 3.4, 0.6), text: 'MegaCube #1', sub: '128GB 옵션 · 단일 최대 200B 추론' },
+    { group: 'dual', pos: new THREE.Vector3(-UNIT_X_DUAL, 3.4, 0.6), text: 'MegaCube #2', sub: '128GB 옵션 · 단일 최대 200B 추론' },
+    { group: 'dual', pos: new THREE.Vector3(0, 9.6, -12.6), text: '200G ×2 캐스케이드', sub: 'ConnectX-7 · RoCE · 최대 405B 추론(128GB×2)', strong: true }
   ];
 
   (function buildCalloutEls() {
@@ -1177,6 +1243,8 @@
     requestAnimationFrame(tick);
     var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
     lastNow = now;
+    // 히어로가 실사 쇼케이스 모드면 렌더를 멈춘다(첫 프레임은 준비 표시를 위해 1회 렌더).
+    if (hero3d.getAttribute('data-mode') === 'photo' && started) return;
     if (!visible && !tween && !dualTween) return;
 
     // 카메라 트윈

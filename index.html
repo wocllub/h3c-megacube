@@ -1,22 +1,29 @@
 <!DOCTYPE html>
 <!--
   ============================================================================
-  H3C LinSeer MegaCube × WASABI — 도입·견적 지원 프리미엄 3D 홍보 웹페이지 (v1)
-  제작일: 2026-12-23 · GitHub Pages 공개 배포 https://wocllub.github.io/h3c-megacube/
+  H3C LinSeer MegaCube × WASABI — 도입·견적 지원 프리미엄 3D·실사 홍보 웹페이지 (v2)
+  제작일: 2026-12-23 · 실사 반영 2026-12-24 · GitHub Pages 공개 배포 https://wocllub.github.io/h3c-megacube/
 
-  ■ 스펙 출처 (2026-12-23 교차 확인 · 할루시네이션 금지)
+  ■ 스펙 출처 (2026-12-23~24 교차 확인 · 할루시네이션 금지)
     1) H3C 글로벌(EN): http://www.h3c.com/en/Products_and_Solutions/IntelligentTerminalProducts/MegaCube/
     2) H3C 중국 공식 미니사이트(CN): https://www.h3c.com/cn/pub/minisite/202606/MegaCube/megacube/
-    · 영문/중문 표기가 다른 항목(USB 규격, Bluetooth, 소비전력 등)은 본문 각주 ①~⑥으로 병기.
+    3) H3C Intelligent Terminals 공식(PINVOU): https://pinvou.com/en/megacube.html · https://pinvou.com/en/specs.html
+       — 64GB / 128GB LPDDR5x 통합 메모리 옵션 (두 옵션 모두 동일 피크 연산 1 PFLOPS FP4 sparsity · 273 GB/s)
+    · 영문/중문 표기가 다른 항목(USB 규격, Bluetooth, 소비전력 등)은 본문 각주 ①~⑦으로 병기.
+
+  ■ 실사 사진: 2026-12-24 봉우님 직접 촬영(전면 · 후면 포트 · 패키지 · 언박싱) → assets/photos/
+    · 원본 보존, 배경만 다크 비네트로 다듬음(AI 편집 없음 — 제품 형태·글자 훼손 금지)
 
   ■ 문의처: 주식회사 와사비 (WASABI Co., Ltd) — 031-463-4275 · bw.lee@wasabiot.com
     · 개인 휴대전화 등 비공개 연락처는 사용하지 않았습니다.
   ■ 가격: 공식 가격이 확인되지 않아 금액을 표기하지 않았습니다. (모든 구성 "가격 미확정 · 견적 문의")
 
   ■ 3D: assets/vendor/three.min.js (r128) + OrbitControls (로컬 번들, CDN 요청 없음)
-    · 실측 치수 150×150×50.5mm 비율(1 unit = 1cm)의 절차적 MegaCube 모델 — 공식 이미지 아님
+    · 실측 치수 150×150×50.5mm 비율(1 unit = 1cm)의 절차적 MegaCube 모델 — 실사 기준 샴페인 골드·전면 그릴·후면 포트 반영
+    · 히어로 기본 뷰는 실사 쇼케이스(data-mode="photo"), 3D 탭 전환 시 렌더 재개(data-mode="3d")
     · WebGL 미지원 시 CSS 폴백(.hero-fallback)으로 자동 전환 (html.no-webgl)
     · 공개 API: window.MC3D (setPreset / setPresetInstant / pauseAutoRotate / setAutoRotate / selectPort / getState ...)
+      window.MCShowcase (setMode / getMode)
   ============================================================================
 -->
 <html lang="ko">
@@ -24,10 +31,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>H3C LinSeer MegaCube | NVIDIA GB10 데스크톱 AI 슈퍼컴퓨터 — 주식회사 와사비</title>
-  <meta name="description" content="NVIDIA GB10 Grace Blackwell 슈퍼칩을 품은 H3C LinSeer MegaCube. 최대 1 PetaFLOP(FP4), 128GB LPDDR5x 통합 메모리, ConnectX-7 2×200G, 1.2kg. 단일 200B 추론·듀얼 405B 추론. 도입·견적 문의 주식회사 와사비." />
+  <meta name="description" content="NVIDIA GB10 Grace Blackwell 슈퍼칩을 품은 H3C LinSeer MegaCube. 최대 1 PFLOPS(FP4 sparsity), 64GB/128GB LPDDR5x 통합 메모리 옵션, ConnectX-7 2×200G, 1.2kg. 실사 사진과 3D로 보는 샴페인 골드 섀시. 도입·견적 문의 주식회사 와사비." />
   <meta name="theme-color" content="#060906" />
   <meta property="og:title" content="H3C LinSeer MegaCube — 손바닥 위의 1 PetaFLOP" />
-  <meta property="og:description" content="NVIDIA GB10 Grace Blackwell · 128GB LPDDR5x 통합 메모리 · ConnectX-7 2×200G · 1.2kg. 단일 200B, 듀얼 405B 로컬 AI 추론. 도입·견적 문의 주식회사 와사비." />
+  <meta property="og:description" content="NVIDIA GB10 Grace Blackwell · 64GB/128GB LPDDR5x 통합 메모리 옵션 · ConnectX-7 2×200G · 1.2kg. 실물 사진과 3D 인터랙티브 쇼케이스. 도입·견적 문의 주식회사 와사비." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b130c'/%3E%3Cpath d='M32 12l19 11v18L32 52 13 41V23z' fill='none' stroke='%23a6e65c' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M13 23l19 11 19-11M32 34v18' fill='none' stroke='%238fd63a' stroke-width='3'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="assets/styles.css" />
@@ -61,6 +68,7 @@
       <a href="#architecture">핵심 아키텍처</a>
       <a href="#compare">구성 비교</a>
       <a href="#specs">상세 스펙</a>
+      <a href="#gallery">실사 갤러리</a>
       <a href="#scenarios">활용 시나리오</a>
       <a href="#contact">도입 문의</a>
     </nav>
@@ -73,7 +81,58 @@
 <section class="hero" id="hero" aria-label="H3C LinSeer MegaCube 소개">
   <div class="hero-bg" aria-hidden="true"></div>
 
-  <div class="hero-3d" id="hero3d" data-preset="hero">
+  <div class="hero-3d" id="hero3d" data-preset="hero" data-mode="photo" data-showcase="photo-front">
+    <!-- 실사 / 3D 전환 탭 -->
+    <div class="showcase-tabs" role="tablist" aria-label="실사 사진과 3D 인터랙티브 보기 전환">
+      <button type="button" class="sc-tab is-active" role="tab" data-showcase="photo-front" aria-selected="true">전면 실사</button>
+      <button type="button" class="sc-tab" role="tab" data-showcase="photo-rear" aria-selected="false">후면 포트 실사</button>
+      <button type="button" class="sc-tab" role="tab" data-showcase="photo-package" aria-selected="false">패키지 실사</button>
+      <button type="button" class="sc-tab sc-tab-3d" role="tab" data-showcase="3d" aria-selected="false">3D 인터랙티브</button>
+    </div>
+
+    <!-- 실사 사진 쇼케이스 (히어로 기본 뷰) -->
+    <div class="photo-stage" id="photoStage">
+      <figure class="photo-slide is-active" data-slide="photo-front">
+        <div class="photo-frame">
+          <picture>
+            <source srcset="assets/photos/front-hero.webp" type="image/webp" />
+            <img src="assets/photos/front-hero.jpg" width="1400" height="1094" alt="H3C LinSeer MegaCube 실물 전면 — 샴페인 골드 아노다이징 알루미늄 섀시, 사다리꼴 타공 그릴 중앙 H3C 양각, 상단 좌측 LinSeer MegaCube 각인, 블랙 H3C 패키지 박스 위에 놓인 모습" />
+          </picture>
+        </div>
+        <figcaption class="photo-cap">
+          <span class="pc-badge">REAL PHOTO · 2026-12-24</span>
+          <b>실물 전면 — 샴페인 골드 아노다이징 알루미늄</b>
+          <span>사다리꼴 타공 그릴 · 중앙 H3C 양각 · 상단 좌측 LinSeer MegaCube 각인</span>
+        </figcaption>
+      </figure>
+      <figure class="photo-slide" data-slide="photo-rear">
+        <div class="photo-frame">
+          <picture>
+            <source srcset="assets/photos/rear-ports.webp" type="image/webp" />
+            <img src="assets/photos/rear-ports.jpg" width="1400" height="894" alt="H3C LinSeer MegaCube 실물 후면 — 상단 전체 수직 루버 통풍구, 좌측부터 전원 버튼, 전원 Type-C(번개), USB 20G·DP Type-C 3개, HDMI, 10G RJ45, QSFP 2개" loading="lazy" />
+          </picture>
+        </div>
+        <figcaption class="photo-cap">
+          <span class="pc-badge">REAL PHOTO · REAR I/O</span>
+          <b>실물 후면 — 좌→우 포트 배치</b>
+          <span>전원 버튼 ⏻ · ⚡ 전원 Type-C · USB 20G / DP Type-C ×3 · HDMI · 10G RJ45 · QSFP ×2 · 상단 수직 루버</span>
+        </figcaption>
+      </figure>
+      <figure class="photo-slide" data-slide="photo-package">
+        <div class="photo-frame">
+          <picture>
+            <source srcset="assets/photos/package-box.webp" type="image/webp" />
+            <img src="assets/photos/package-box.jpg" width="1200" height="1111" alt="H3C LinSeer MegaCube 패키지 — H3C LinSeer MegaCube 로고가 인쇄된 블랙 박스, 비닐 포장된 전원 케이블, 박스에 인쇄된 제품 이미지" loading="lazy" />
+          </picture>
+        </div>
+        <figcaption class="photo-cap">
+          <span class="pc-badge">REAL PHOTO · PACKAGE</span>
+          <b>패키지 구성 — 본체 · 전원 케이블 · 박스</b>
+          <span>H3C LinSeer MegaCube 로고 패키지 박스와 비닐 포장된 전원 케이블</span>
+        </figcaption>
+      </figure>
+    </div>
+
     <canvas id="scene3d" aria-label="H3C LinSeer MegaCube 3D 모델. 드래그로 회전, 휠 또는 핀치로 확대·축소할 수 있습니다."></canvas>
 
     <!-- 3D 앵커 라벨 (scene3d.js 가 위치를 갱신) -->
@@ -134,7 +193,7 @@
       <h1>손바닥 위에 올린<br /><span class="grad">1 PetaFLOP</span><br />로컬 AI 슈퍼컴퓨터</h1>
       <p class="lead">
         NVIDIA <strong>GB10 Grace Blackwell 슈퍼칩</strong>을 품은 H3C LinSeer MegaCube.
-        <strong>128GB LPDDR5x 통합 메모리</strong>로 단일 기기에서 최대 <strong>200B 파라미터 추론</strong>과
+        <strong>64GB·128GB LPDDR5x 통합 메모리</strong> 옵션으로 단일 기기에서 최대 <strong>200B 파라미터 추론</strong>(128GB 기준)과
         <strong>70B 파인튜닝</strong>을, <strong>ConnectX-7 200G</strong>로 두 대를 이으면
         <strong>405B급 모델 추론</strong>까지. NVIDIA DGX OS가 사전 설치되어 전원을 켜는 순간부터
         프라이빗 AI 개발을 시작합니다.
@@ -145,7 +204,7 @@
       </div>
       <dl class="hero-stats">
         <div><dt>1<span>PFLOP</span></dt><dd>FP4 Tensor AI 성능 · 1,000 AI TOPS</dd></div>
-        <div><dt>128<span>GB</span></dt><dd>LPDDR5x 통합 메모리 · 273 GB/s</dd></div>
+        <div><dt>64·128<span>GB</span></dt><dd>LPDDR5x 옵션 2가지 · 273 GB/s</dd></div>
         <div><dt>1.2<span>kg</span></dt><dd>150 × 150 × 50.5 mm</dd></div>
         <div><dt>200<span>G</span></dt><dd>ConnectX-7 ×2 QSFP · 최대 405B</dd></div>
       </dl>
@@ -188,7 +247,7 @@
           <span class="arch-num">02</span>
         </div>
         <h3>NVLink-C2C <small>CPU ↔ GPU 초저지연 인터커넥트</small></h3>
-        <p>CPU와 GPU를 잇는 NVLink-C2C는 <b>PCIe 5.0 대비 최대 5배 대역폭</b>의 초저지연 연결입니다. 그 위에서 128GB 통합 메모리를 CPU·GPU가 하나의 거대한 모델 컨테이너처럼 씁니다.</p>
+        <p>CPU와 GPU를 잇는 NVLink-C2C는 <b>PCIe 5.0 대비 최대 5배 대역폭</b>의 초저지연 연결입니다. 그 위에서 통합 메모리(64GB 또는 128GB 옵션)를 CPU·GPU가 하나의 거대한 모델 컨테이너처럼 씁니다.</p>
         <div class="arch-specs"><span class="spec-chip">최대 5× PCIe 5.0</span><span class="spec-chip">초저지연</span><span class="spec-chip">통합 주소 지정</span></div>
         <div class="arch-foot"><button type="button" class="arch-view" data-goto-preset="inner">내부 아키텍처 3D로 보기 →</button></div>
       </article>
@@ -200,9 +259,9 @@
           </span>
           <span class="arch-num">03</span>
         </div>
-        <h3>128GB LPDDR5x 통합 메모리 <small>단일 200B 추론 · 70B 파인튜닝</small></h3>
-        <p>256-bit 버스, <b>273 GB/s</b> 대역폭의 128GB 통합 메모리. 단일 MegaCube에서 <b>최대 200B 파라미터 모델 추론</b>과 <b>최대 70B 모델 파인튜닝</b>(DeepSeek R1 70B 등)을 처리합니다.</p>
-        <div class="arch-specs"><span class="spec-chip">128GB</span><span class="spec-chip">256-bit</span><span class="spec-chip">273 GB/s</span><span class="spec-chip">200B 추론</span></div>
+        <h3>64GB / 128GB LPDDR5x 통합 메모리 <small>두 옵션 모두 동일 피크 연산 · 273 GB/s</small></h3>
+        <p>256-bit 버스, <b>273 GB/s</b> 대역폭의 통합 메모리를 <b>64GB와 128GB 두 가지 옵션</b>으로 제공합니다. 두 옵션 모두 <b>동일한 피크 연산(최대 1 PFLOPS FP4 sparsity)</b>과 273 GB/s 대역폭을 가집니다. 128GB 옵션 기준으로 단일 MegaCube에서 <b>최대 200B 파라미터 모델 추론</b>과 <b>최대 70B 모델 파인튜닝</b>(DeepSeek R1 70B 등)을 처리합니다.</p>
+        <div class="arch-specs"><span class="spec-chip">64GB / 128GB</span><span class="spec-chip">256-bit</span><span class="spec-chip">273 GB/s</span><span class="spec-chip">200B 추론 (128GB)</span></div>
         <div class="arch-foot"><button type="button" class="arch-view" data-goto-preset="inner">내부 아키텍처 3D로 보기 →</button></div>
       </article>
 
@@ -214,7 +273,7 @@
           <span class="arch-num">04</span>
         </div>
         <h3>ConnectX-7 2×200G <small>듀얼 캐스케이드로 405B까지</small></h3>
-        <p>ConnectX-7 스마트 NIC(<b>2× 200G QSFP</b>, RoCE 지원). 두 대의 MegaCube를 캐스케이드하면 <b>최대 405B 파라미터 모델</b>(Llama 3.1 405B 등) 추론까지 확장합니다.</p>
+        <p>ConnectX-7 스마트 NIC(<b>2× 200G QSFP</b>, RoCE 지원). 128GB 옵션 두 대의 MegaCube를 캐스케이드하면 <b>최대 405B 파라미터 모델</b>(Llama 3.1 405B 등) 추론까지 확장합니다.</p>
         <div class="arch-specs"><span class="spec-chip">2× 200G QSFP</span><span class="spec-chip">RoCE</span><span class="spec-chip">듀얼 405B</span></div>
         <div class="arch-foot"><button type="button" class="arch-view" data-goto-preset="dual">듀얼 200G 클러스터 3D로 보기 →</button></div>
       </article>
@@ -228,7 +287,7 @@
     <div class="section-head reveal">
       <p class="eyebrow eyebrow-dark"><span class="num">02</span> · SCALE-UP &amp; CONFIG</p>
       <h2>1대면 200B, 2대면 405B.<br />우리 모델에 맞는 구성부터 고르세요</h2>
-      <p>H3C 공식 최대 지원 값을 기준으로 <strong>단일(1대)</strong>과 <strong>듀얼 캐스케이드(2대)</strong>를 비교하고, 모델 규모와 스토리지(1·2·4TB)를 골라 보세요. 선택한 구성은 견적 메일에 그대로 담깁니다.</p>
+      <p>H3C 공식 최대 지원 값을 기준으로 <strong>단일(1대)</strong>과 <strong>듀얼 캐스케이드(2대)</strong>를 비교하고, <strong>통합 메모리 옵션(64GB / 128GB)</strong>와 모델 규모, 스토리지(1·2·4TB)를 골라 보세요. 선택한 구성은 견적 메일에 그대로 담깁니다.</p>
     </div>
 
     <div class="cmp-card reveal">
@@ -237,7 +296,7 @@
           <button type="button" class="cmp-tab" role="tab" id="tabSingle" data-mode="single" aria-selected="true" aria-controls="panelSingle">단일 · 1대</button>
           <button type="button" class="cmp-tab" role="tab" id="tabDual" data-mode="dual" aria-selected="false" aria-controls="panelDual">듀얼 캐스케이드 · 2대</button>
         </div>
-        <p class="cmp-mode-note" id="cmpModeNote">선택: 단일 1대 — 최대 200B 추론 · 128GB 통합 메모리</p>
+        <p class="cmp-mode-note" id="cmpModeNote">선택: 단일 1대 — 64GB / 128GB 통합 메모리 옵션 · 최대 200B 추론(128GB 기준)</p>
       </div>
 
       <div class="cmp-panels">
@@ -245,7 +304,7 @@
           <div class="cmp-panel-head"><span class="cmp-badge">SINGLE</span><h3>MegaCube 1대</h3></div>
           <div class="cmp-hero-num"><b>200B</b><span>최대 추론 파라미터 (공식)</span></div>
           <div class="meter">
-            <div class="meter-row"><span>통합 메모리</span><b>128GB LPDDR5x · 273 GB/s</b></div>
+            <div class="meter-row"><span>통합 메모리</span><b>64GB / 128GB LPDDR5x 옵션 · 273 GB/s</b></div>
             <div class="meter-track"><div class="meter-fill" data-width="100" style="width:100%"></div></div>
           </div>
           <div class="meter">
@@ -253,7 +312,7 @@
             <div class="meter-track"><div class="meter-fill" data-width="49" style="width:49%"></div></div>
           </div>
           <ul class="cmp-list">
-            <li><b>단일 기기 최대 200B 파라미터 추론</b> — 128GB 통합 메모리(256-bit · 273 GB/s)</li>
+            <li><b>단일 기기 최대 200B 파라미터 추론</b> — 128GB 옵션 기준 · 통합 메모리 64GB / 128GB (256-bit · 273 GB/s)</li>
             <li><b>최대 70B 모델 파인튜닝</b> — DeepSeek R1 70B 등 (영문 공식 페이지)</li>
             <li><b>NVIDIA DGX OS</b>(Ubuntu 기반) 사전 설치 — PyTorch · TensorFlow · CUDA-X · NIM 호환</li>
             <li>스토리지 <b>1TB / 2TB / 4TB</b> NVMe M.2 중 선택 (자체 암호화 기능)</li>
@@ -265,7 +324,7 @@
           <div class="cmp-panel-head"><span class="cmp-badge dual">DUAL CASCADE</span><h3>MegaCube 2대 · 200G 캐스케이드</h3></div>
           <div class="cmp-hero-num"><b>405B</b><span>최대 추론 파라미터 (공식)</span></div>
           <div class="meter">
-            <div class="meter-row"><span>통합 메모리 풀</span><b>256GB (128GB × 2)</b></div>
+            <div class="meter-row"><span>통합 메모리 풀</span><b>128GB(64GB×2) / 256GB(128GB×2) 옵션</b></div>
             <div class="meter-track"><div class="meter-fill" data-width="100" style="width:100%"></div></div>
           </div>
           <div class="meter">
@@ -273,7 +332,7 @@
             <div class="meter-track"><div class="meter-fill" data-width="100" style="width:100%"></div></div>
           </div>
           <ul class="cmp-list">
-            <li><b>2대 캐스케이드로 최대 405B 파라미터 추론</b> — Llama 3.1 405B, Qwen3 235B 등 (영문 공식)</li>
+            <li><b>2대 캐스케이드로 최대 405B 파라미터 추론</b> — 128GB 옵션 2대 기준 · Llama 3.1 405B, Qwen3 235B 등 (영문 공식)</li>
             <li><b>2× 200G QSFP (ConnectX-7)</b> 연결 — RoCE 지원</li>
             <li>각 노드에 동일한 <b>NVIDIA DGX OS</b>·풀스택 AI 환경</li>
             <li>필요 구성: MegaCube 2대 + 200G 케이블·트랜시버 (견적 상담에서 확인)</li>
@@ -294,6 +353,29 @@
           <div class="sim-verdict" id="simVerdict">단일 기기 가능</div>
           <h4 id="simTitle"></h4>
           <p id="simDesc"></p>
+        </div>
+      </div>
+      <p class="sim-caveat">* 시뮬레이터의 단일/듀얼 최대 파라미터는 H3C 공식 최대 지원 값(128GB 옵션 기준: 단일 200B · 듀얼 405B)을 사용했습니다. 모델이 실제로 올라가는지는 <b>통합 메모리 옵션(64GB / 128GB)</b>·<b>양자화 형식</b>·<b>컨텍스트 길이</b>에 따라 달라집니다.</p>
+
+      <!-- 통합 메모리 옵션 선택 -->
+      <div class="config-block">
+        <div class="config-head">
+          <h3>통합 메모리 옵션 선택</h3>
+          <p>64GB · 128GB LPDDR5x — 두 옵션 모두 동일한 피크 연산(최대 1 PFLOPS FP4 sparsity)과 273 GB/s 메모리 대역폭을 제공합니다.</p>
+        </div>
+        <div class="storage-grid memory-grid" role="radiogroup" aria-label="통합 메모리 용량 선택">
+          <button type="button" class="storage-option mem-option" role="radio" data-memory="64GB" aria-checked="false">
+            <span class="st-radio" aria-hidden="true"></span>
+            <b>64GB<small>LPDDR5x</small></b>
+            <span>단일 기기로 로컬 AI 시작 · 64GB 2대 연결 구성 가능</span>
+            <span class="st-price">1 PFLOPS FP4 sparsity · 273 GB/s (동일)</span>
+          </button>
+          <button type="button" class="storage-option mem-option" role="radio" data-memory="128GB" aria-checked="true">
+            <span class="st-radio" aria-hidden="true"></span>
+            <b>128GB<small>LPDDR5x</small></b>
+            <span>더 큰 모델과 긴 컨텍스트에 여유 · 최대 200B 추론(공식, 단일 기준)</span>
+            <span class="st-price">1 PFLOPS FP4 sparsity · 273 GB/s (동일)</span>
+          </button>
         </div>
       </div>
 
@@ -327,12 +409,12 @@
         <div class="quote-strip">
           <div>
             <p class="qs-label">선택 구성 미리보기</p>
-            <p class="qs-summary" id="quoteSummary">H3C LinSeer MegaCube · <em>4TB NVMe M.2</em> · <em>단일 1대</em></p>
+            <p class="qs-summary" id="quoteSummary">H3C LinSeer MegaCube · <em>128GB LPDDR5x</em> · <em>4TB NVMe M.2</em> · <em>단일 1대</em></p>
             <p class="qs-note">금액은 페이지에 표시하지 않습니다 — 출하 모델·스토리지·수량에 따른 가격은 견적 상담에서 안내합니다.</p>
           </div>
           <div class="qs-actions">
             <a class="btn btn-primary" id="quoteMailto" href="mailto:bw.lee@wasabiot.com">이 구성으로 견적 문의</a>
-            <a class="btn btn-ghost" href="#hero">3D로 다시 보기</a>
+            <a class="btn btn-ghost" href="#hero" data-goto-showcase="3d">3D로 다시 보기</a>
           </div>
         </div>
       </div>
@@ -346,15 +428,16 @@
     <div class="section-head reveal">
       <p class="eyebrow eyebrow-dark"><span class="num">03</span> · SPECIFICATIONS</p>
       <h2>H3C LinSeer MegaCube<br />전체 상세 스펙</h2>
-      <p>H3C 글로벌(영문) 공식 제품 페이지와 H3C 중국 공식 미니사이트를 교차 확인해 정리했습니다. 두 출처의 표기가 다른 항목은 <strong>각주 ①~⑥</strong>으로 병기했으며, 확인이 필요한 항목은 그대로 표시했습니다.</p>
+      <p>H3C 글로벌(영문) 공식 제품 페이지, H3C 중국 공식 미니사이트, H3C Intelligent Terminals 공식 사이트(PINVOU)를 교차 확인하고, 2026-12-24 직접 촬영한 <strong>실물 사진(후면 포트 라벨)</strong>과 대조해 정리했습니다. 출처 간 표기가 다른 항목은 <strong>각주 ①~⑦</strong>으로 병기했으며, 확인이 필요한 항목은 그대로 표시했습니다.</p>
     </div>
 
     <div class="specs-card reveal">
       <div class="specs-head">
         <h3>LinSeer MegaCube — Product Specifications</h3>
         <div class="specs-meta">
-          <span class="spec-chip">출처 확인 2026-12-23</span>
-          <span class="spec-chip">EN + CN 공식 교차 확인</span>
+          <span class="spec-chip">출처 확인 2026-12-24</span>
+          <span class="spec-chip">EN + CN + PINVOU 공식 교차 확인</span>
+          <span class="spec-chip">실물 후면 라벨 대조</span>
         </div>
       </div>
 
@@ -373,7 +456,7 @@
         <div class="spec-group">
           <h4 class="spec-cat">메모리 · 스토리지</h4>
           <dl class="spec-list">
-            <div class="spec-row"><dt>시스템 메모리</dt><dd><b>128GB LPDDR5x 통합 메모리</b>(통합 주소 지정) — 256-bit · 273 GB/s</dd></div>
+            <div class="spec-row"><dt>시스템 메모리</dt><dd><b>64GB / 128GB LPDDR5x 통합 메모리</b> (2가지 옵션 · 통합 주소 지정) — 256-bit · 273 GB/s<small>두 옵션 모두 동일한 피크 연산(최대 1 PFLOPS, FP4 sparsity)과 273 GB/s 대역폭을 제공합니다. 128GB 옵션은 더 큰 모델과 긴 컨텍스트에 여유가 있으며, 최대 200B 추론·70B 파인튜닝은 128GB 옵션 기준(공식)입니다.<sup><a class="fn-ref" href="#fn7" aria-label="각주 7">⑦</a></sup></small></dd></div>
             <div class="spec-row"><dt>시스템 플래시</dt><dd>128M NAND Flash <small>영문 공식 페이지 표기</small></dd></div>
             <div class="spec-row"><dt>스토리지</dt><dd><b>1TB / 2TB / 4TB NVMe M.2</b> — 자체 암호화 기능 지원 (3가지 용량 중 선택)</dd></div>
           </dl>
@@ -391,9 +474,9 @@
         <div class="spec-group">
           <h4 class="spec-cat">연결 · 미디어</h4>
           <dl class="spec-list">
-            <div class="spec-row"><dt>USB</dt><dd><b>4× USB Type-C, 최대 40Gb/s</b><sup><a class="fn-ref" href="#fn1" aria-label="각주 1">①</a></sup></dd></div>
+            <div class="spec-row"><dt>USB</dt><dd><b>4× Type-C</b> — 전원 전용 1개(⚡) + <b>USB 20G / DP Type-C 3개</b> (실물 후면 라벨 기준)<sup><a class="fn-ref" href="#fn1" aria-label="각주 1">①</a></sup></dd></div>
             <div class="spec-row"><dt>무선</dt><dd><b>Wi-Fi 7</b>(CN: 802.11be, 이론상 최대 46 Gbps) · <b>Bluetooth 5.4</b><sup><a class="fn-ref" href="#fn2" aria-label="각주 2">②</a></sup></dd></div>
-            <div class="spec-row"><dt>오디오 / 비디오</dt><dd>1× HDMI 2.1a</dd></div>
+            <div class="spec-row"><dt>오디오 / 비디오</dt><dd><b>1× HDMI 2.1a</b> · 실물 라벨 <b>DP(Type-C ×3)</b> 표기 — DisplayPort 출력 겸용으로 표시됨<sup><a class="fn-ref" href="#fn1" aria-label="각주 1">①</a></sup></dd></div>
             <div class="spec-row"><dt>미디어 처리</dt><dd>NVENC 1× · NVDEC 1× (하드웨어 영상 인코딩 / 디코딩)</dd></div>
           </dl>
         </div>
@@ -403,7 +486,7 @@
           <dl class="spec-list">
             <div class="spec-row"><dt>OS</dt><dd><b>NVIDIA DGX OS</b> (Ubuntu 기반) 사전 설치</dd></div>
             <div class="spec-row"><dt>소프트웨어 스택</dt><dd>PyTorch, TensorFlow, CUDA-X, MATLAB 등 호환 · NVIDIA NIM으로 MegaCube에 최적화된 모델 사용 가능. <small>프로덕션 배포를 위한 NVIDIA AI Enterprise(NVAIE)는 별도 라이선스가 필요합니다. (영문 공식)</small></dd></div>
-            <div class="spec-row"><dt>모델 지원</dt><dd><b>단일</b> — 최대 200B 추론 · 최대 70B 파인튜닝(DeepSeek R1 70B 등)<br /><b>듀얼</b> — 최대 405B 추론(Llama 3.1 405B, Qwen3 235B 등)<sup><a class="fn-ref" href="#fn6" aria-label="각주 6">⑥</a></sup></dd></div>
+            <div class="spec-row"><dt>모델 지원</dt><dd><b>단일</b> — 최대 200B 추론 · 최대 70B 파인튜닝(DeepSeek R1 70B 등) <small>128GB 옵션 기준 (공식)</small><b>듀얼</b> — 최대 405B 추론(Llama 3.1 405B, Qwen3 235B 등) <small>128GB 옵션 ×2 기준 (공식)</small><sup><a class="fn-ref" href="#fn6" aria-label="각주 6">⑥</a></sup></dd></div>
           </dl>
         </div>
 
@@ -413,7 +496,7 @@
             <div class="spec-row"><dt>크기</dt><dd><b>150 (L) × 150 (W) × 50.5 (H) mm</b></dd></div>
             <div class="spec-row"><dt>무게</dt><dd><b>1.2 kg</b></dd></div>
             <div class="spec-row"><dt>소비전력</dt><dd><b>170W (EN) / 240W (CN)</b><sup><a class="fn-ref" href="#fn3" aria-label="각주 3">③</a></sup></dd></div>
-            <div class="spec-row"><dt>전원</dt><dd>표준 전원 어댑터 연결 — 별도 랙·데이터센터 없이 책상·실험실·현장에 배치</dd></div>
+            <div class="spec-row"><dt>전원</dt><dd><b>전원 입력 Type-C(⚡)</b> + 전원 버튼(⏻, 후면 왼쪽 끝) — 실물 후면 라벨 기준 · 표준 전원 어댑터 연결로 별도 랙·데이터센터 없이 책상·실험실·현장에 배치</dd></div>
           </dl>
         </div>
       </div>
@@ -421,29 +504,130 @@
       <div class="footnotes">
         <h4>Footnotes · 출처 간 표기 차이 및 확인 사항</h4>
         <ol>
-          <li id="fn1"><span class="fn-no">①</span><span><b>USB 규격 표기</b> — 영문 공식 페이지는 “USB 4 Type-C (up to 40Gb/s)”, 중국 미니사이트 스펙 표는 “USB 3.2 Type-C (최고 40Gb/s)”로 적고 있습니다. 공통점은 <b>Type-C 4포트 · 최대 40Gb/s</b>입니다. 출하 모델의 사양서로 최종 확인이 필요합니다.</span></li>
+          <li id="fn1"><span class="fn-no">①</span><span><b>USB · Type-C 표기 및 실물 라벨</b> — 영문 공식 페이지는 “USB 4 Type-C (up to 40Gb/s)”, 중국 미니사이트 스펙 표는 “USB 3.2 Type-C (최고 40Gb/s)”로 적고 있습니다. 2026-12-24 실물 후면 사진 기준으로는 Type-C 4개 중 1개가 번개(⚡) 기호의 <b>전원 전용 Type-C</b>이고, 나머지 3개가 위쪽 “USB 20G”·아래쪽 “DP” 브래킷으로 묶여 표기되어 있습니다. 본 페이지는 실사 라벨을 기준으로 안내하며, 포트별 세부 기능(USB 4 / 3.2, DP 출력)은 출하 모델의 사양서로 최종 확인이 필요합니다.</span></li>
           <li id="fn2"><span class="fn-no">②</span><span><b>Bluetooth 표기</b> — 영문·중문 스펙 표는 모두 5.4이며, 중국 미니사이트 상단 카드 일부에 5.3 표기가 있어 혼재합니다. 스펙 표 기준 5.4로 기재했습니다.</span></li>
           <li id="fn3"><span class="fn-no">③</span><span><b>소비전력 표기</b> — 영문 공식 페이지 170W, 중국 미니사이트 240W로 다릅니다. 출하 모델과 전원 어댑터 기준에 따른 차이인지 확인이 필요합니다.</span></li>
           <li id="fn4"><span class="fn-no">④</span><span><b>AI 성능 환산</b> — 1 PetaFLOP = 1,000 AI TOPS (FP4 Tensor 기준). 중국 스펙 표의 “Tensor 性能 1000 AI TOPS (1 petaflop)” 표기를 따랐습니다.</span></li>
-          <li id="fn5"><span class="fn-no">⑤</span><span><b>405B 지원 조건</b> — 최대 405B 파라미터 추론은 두 대를 ConnectX-7 200G로 캐스케이드한 구성 기준입니다. 단일 기기 최대는 200B입니다.</span></li>
+          <li id="fn5"><span class="fn-no">⑤</span><span><b>405B 지원 조건</b> — 최대 405B 파라미터 추론은 128GB 옵션 두 대를 ConnectX-7 200G로 캐스케이드한 구성 기준입니다. 단일 기기 최대는 200B(128GB 옵션 기준)입니다.</span></li>
           <li id="fn6"><span class="fn-no">⑥</span><span><b>모델 예시</b> — 중국 미니사이트는 호환 모델 예시로 DeepSeek V4, Qwen3.6, Gemma4 등을 소개하고(2026-12-23 확인), 본 페이지는 영문 페이지에 명시된 DeepSeek R1 70B · Llama 3.1 405B · Qwen3 235B를 기준으로 표기했습니다. 실제 구동 가능 여부는 양자화·컨텍스트 길이·실행 엔진에 따라 달라집니다.</span></li>
+          <li id="fn7"><span class="fn-no">⑦</span><span><b>통합 메모리 옵션 (64GB / 128GB)</b> — H3C Intelligent Terminals 공식 사이트(PINVOU, 2026-12-24 확인)는 <b>64GB와 128GB 두 가지 LPDDR5x 옵션</b>을 안내하며, 두 옵션 모두 <b>동일한 피크 연산(최대 1 PFLOPS, FP4 sparsity)과 273 GB/s 메모리 대역폭</b>을 가진다고 명시합니다. 64GB는 단일 기기로 로컬 AI를 시작하거나 64GB 2대를 연결하는 구성, 128GB는 단일·페어·클러스터에서 더 큰 모델과 긴 컨텍스트를 위한 옵션으로 소개됩니다. 모델이 실제로 올라가는지는 메모리 옵션·양자화 형식·컨텍스트 길이에 따라 달라집니다.</span></li>
         </ol>
         <p class="fn-src">
-          <b>공식 출처 (2026-12-23 확인)</b><br />
+          <b>공식 출처 (2026-12-23~24 확인)</b><br />
           · H3C 영문 공식 제품 페이지 — <a href="http://www.h3c.com/en/Products_and_Solutions/IntelligentTerminalProducts/MegaCube/" target="_blank" rel="noopener">h3c.com/en/Products_and_Solutions/IntelligentTerminalProducts/MegaCube/</a><br />
           · H3C 중국 공식 미니사이트 — <a href="https://www.h3c.com/cn/pub/minisite/202606/MegaCube/megacube/" target="_blank" rel="noopener">h3c.com/cn/pub/minisite/202606/MegaCube/megacube/</a><br />
-          · 본 페이지의 3D 모델은 실측 치수(150 × 150 × 50.5 mm)를 바탕으로 자체 제작한 절차적 일러스트이며, 실제 제품 외관·색상·포트 배치와 다를 수 있습니다. 대표 사진은 공식 자료로 별도 제공해 드립니다.
+          · H3C Intelligent Terminals 공식(PINVOU) — <a href="https://pinvou.com/en/megacube.html" target="_blank" rel="noopener">pinvou.com/en/megacube.html</a> · <a href="https://pinvou.com/en/specs.html" target="_blank" rel="noopener">pinvou.com/en/specs.html</a><br />
+          · 본 페이지의 3D 모델은 실측 치수(150 × 150 × 50.5 mm)와 2026-12-24 실물 사진을 기준으로 색상(샴페인 골드)·전면 그릴·후면 포트 배치를 반영한 자체 제작 일러스트입니다. 실물 사진은 아래 <a href="#gallery">실사 갤러리</a>에서 확인하실 수 있습니다.
         </p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============================== 04 · SCENARIOS ============================== -->
-<section class="section section-alt" id="scenarios">
+<!-- ============================== 04 · REAL PHOTO GALLERY ============================== -->
+<section class="section section-alt" id="gallery">
   <div class="container">
     <div class="section-head reveal">
-      <p class="eyebrow eyebrow-dark"><span class="num">04</span> · USE CASES</p>
+      <p class="eyebrow eyebrow-dark"><span class="num">04</span> · REAL PHOTO GALLERY</p>
+      <h2>실물 언박싱 &amp; 포트 실사 갤러리</h2>
+      <p>2026년 12월 24일 직접 촬영한 <strong>H3C LinSeer MegaCube 실물 사진</strong>입니다. 출하 모델의 <strong>샴페인 골드 섀시</strong>, 전면 타공 그릴, 후면 포트 구성을 크게 확인하세요. 사진은 원본에서 배경만 어둡게 다듬었으며 제품 형태와 글자(<b>H3C</b>, <b>LinSeer MegaCube</b>, 후면 포트 라벨)는 손대지 않았습니다.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <figure class="gallery-card gc-front reveal">
+        <button type="button" class="gc-media zoomable" data-zoom="assets/photos/front-hero.jpg" data-zoom-alt="H3C LinSeer MegaCube 실물 전면 확대">
+          <picture>
+            <source srcset="assets/photos/front-hero.webp" type="image/webp" />
+            <img src="assets/photos/front-hero.jpg" width="1400" height="1094" loading="lazy" alt="H3C LinSeer MegaCube 실물 전면 — 샴페인 골드 섀시, 사다리꼴 타공 그릴 중앙 H3C 양각, 상단 좌측 LinSeer MegaCube 각인" />
+          </picture>
+          <span class="gc-zoom" aria-hidden="true">＋ 확대</span>
+        </button>
+        <figcaption>
+          <span class="gc-tag">FRONT · 실물 전면</span>
+          <b>샴페인 골드 아노다이징 알루미늄</b>
+          <p>실물 섀시는 어두운 회색이 아닌 <b>샴페인 골드</b>입니다. 상단면 좌측 전면 가장자리에 <b>LinSeer MegaCube</b>가 각인되어 있고, 전면은 사다리꼴 타공 그릴 중앙에 <b>H3C</b>가 양각으로 들어가 있습니다.</p>
+          <ul class="gc-points">
+            <li>사다리꼴 타공 그릴 · 중앙 H3C 양각</li>
+            <li>상단 좌측 LinSeer MegaCube 각인</li>
+            <li>블랙 H3C 패키지 박스 위 전시 컷</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-card gc-package reveal">
+        <button type="button" class="gc-media zoomable" data-zoom="assets/photos/package-box.jpg" data-zoom-alt="H3C LinSeer MegaCube 패키지 확대">
+          <picture>
+            <source srcset="assets/photos/package-box.webp" type="image/webp" />
+            <img src="assets/photos/package-box.jpg" width="1200" height="1111" loading="lazy" alt="H3C LinSeer MegaCube 패키지 — H3C LinSeer MegaCube 로고가 인쇄된 블랙 박스와 비닐 포장된 전원 케이블" />
+          </picture>
+          <span class="gc-zoom" aria-hidden="true">＋ 확대</span>
+        </button>
+        <figcaption>
+          <span class="gc-tag">PACKAGE · 패키지 구성</span>
+          <b>본체 · 전원 케이블 · 패키지 박스</b>
+          <p>H3C LinSeer MegaCube 로고가 금색으로 인쇄된 블랙 박스와 비닐 포장된 전원 케이블입니다. 박스 전면에는 제품 사진이 함께 인쇄되어 있습니다.</p>
+          <div class="gc-chips"><span>본체 ×1</span><span>전원 케이블 ×1</span><span>패키지 박스 ×1</span></div>
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-card gc-rear reveal">
+        <button type="button" class="gc-media zoomable" data-zoom="assets/photos/rear-ports.jpg" data-zoom-alt="H3C LinSeer MegaCube 실물 후면 포트 확대">
+          <picture>
+            <source srcset="assets/photos/rear-ports.webp" type="image/webp" />
+            <img src="assets/photos/rear-ports.jpg" width="1400" height="894" loading="lazy" alt="H3C LinSeer MegaCube 실물 후면 — 상단 전체 수직 루버 통풍구, 좌측부터 전원 버튼, 전원 Type-C(번개), USB 20G·DP Type-C 3개, HDMI, 10G RJ45, QSFP 2개" />
+          </picture>
+          <span class="gc-zoom" aria-hidden="true">＋ 확대</span>
+        </button>
+        <figcaption>
+          <span class="gc-tag">REAR I/O · 실물 후면</span>
+          <b>후면 포트 배치 — 좌→우 (실사 라벨 기준)</b>
+          <p>상단 전체 폭은 수직 루버 통풍구이고, 그 아래에 포트가 한 줄로 배열됩니다. 실물 각인 라벨을 그대로 정리했습니다.</p>
+          <ol class="port-legend">
+            <li><i>1</i><div><b>전원 버튼</b><span>⏻ 기호 · 후면 왼쪽 끝 검은 캡슐형 버튼</span></div></li>
+            <li><i>2</i><div><b>전원 입력 Type-C</b><span>⚡ 번개 기호 · 전원 어댑터 연결용</span></div></li>
+            <li><i>3</i><div><b>USB 20G / DP Type-C ×3</b><span>위쪽 “USB 20G” · 아래쪽 “DP” 브래킷으로 묶인 Type-C 3개</span></div></li>
+            <li><i>4</i><div><b>HDMI</b><span>영상 출력 (공식 스펙 HDMI 2.1a)</span></div></li>
+            <li><i>5</i><div><b>10G RJ45</b><span>“10G” 각인 · 10GbE 유선 랜</span></div></li>
+            <li><i>6</i><div><b>QSFP ×2</b><span>“QSFP” 각인 · ConnectX-7 200G ×2 · RoCE</span></div></li>
+          </ol>
+          <p class="gc-note">※ 공식 스펙의 “4× Type-C”는 실물 후면 기준 전원 전용 1개(⚡) + USB 20G·DP Type-C 3개로 배치되어 있습니다. 포트별 세부 기능은 출하 사양서로 최종 확인이 필요합니다. (각주 ①)</p>
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-card gc-unboxing reveal">
+        <button type="button" class="gc-media zoomable" data-zoom="assets/photos/unboxing-film.jpg" data-zoom-alt="H3C LinSeer MegaCube 보호필름 언박싱 확대">
+          <picture>
+            <source srcset="assets/photos/unboxing-film.webp" type="image/webp" />
+            <img src="assets/photos/unboxing-film.jpg" width="1200" height="833" loading="lazy" alt="H3C LinSeer MegaCube 언박싱 — 상단 보호필름이 부착된 샴페인 골드 본체, 전면 타공 그릴과 LinSeer MegaCube 각인" />
+          </picture>
+          <span class="gc-zoom" aria-hidden="true">＋ 확대</span>
+        </button>
+        <figcaption>
+          <span class="gc-tag">UNBOXING · 보호필름</span>
+          <b>출하 시 상단 보호필름 부착 상태</b>
+          <p>출하 직후에는 상단과 전면 가장자리에 보호필름이 부착되어 있습니다. 필름 안쪽으로 전면 타공 그릴과 상단 <b>LinSeer MegaCube</b> 각인이 비쳐 보입니다.</p>
+        </figcaption>
+      </figure>
+
+      <div class="gallery-card gc-check reveal">
+        <span class="gc-tag">CHECKLIST · 패키지 체크</span>
+        <b>실물로 확인한 패키지 구성</b>
+        <ul class="gc-check-list">
+          <li><b>본체</b><span>H3C LinSeer MegaCube · 샴페인 골드 · 150 × 150 × 50.5 mm</span></li>
+          <li><b>전원 케이블</b><span>블랙 케이블 · 비닐 포장 · 후면 ⚡ Type-C 전원 입력에 연결</span></li>
+          <li><b>패키지 박스</b><span>블랙 박스 + 금색 H3C / H3C LinSeer MegaCube 로고</span></li>
+        </ul>
+        <p class="gc-note">구성품과 케이블 규격은 출하 시점·옵션에 따라 달라질 수 있습니다. 정확한 구성은 견적 상담에서 확인해 드립니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 05 · SCENARIOS ============================== -->
+<section class="section" id="scenarios">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow eyebrow-dark"><span class="num">05</span> · USE CASES</p>
       <h2>책상 위에서 시작하는<br />네 가지 로컬 AI</h2>
       <p>사무실 책상, 대학 실험실, 공장·의료 현장까지. 150mm 크기와 1.2kg 무게, 그리고 전 과정을 기기 안에서 처리하는 <strong>NVIDIA DGX OS 풀스택</strong>이 도입 환경을 넓힙니다.</p>
     </div>
@@ -458,7 +642,7 @@
         <p>모델을 개발·검증하고 데이터 과학 워크플로를 돌리는 데스크톱. 로컬에서 디버깅한 뒤 NVIDIA DGX Cloud나 데이터센터로 확장할 수 있습니다.</p>
         <ul class="scene-pts">
           <li>모델 개발·테스트·검증을 한 대에서 (EN: Prototyping)</li>
-          <li>128GB 통합 메모리 · 1 PetaFLOP FP4 병렬 처리 (EN: Data Science)</li>
+          <li>64GB / 128GB 통합 메모리 옵션 · 1 PFLOPS FP4 병렬 처리 (EN: Data Science)</li>
           <li>로컬 디버깅 → NVIDIA DGX Cloud·데이터센터 확장 (EN)</li>
         </ul>
       </article>
@@ -513,10 +697,11 @@
   <div class="container">
     <div class="contact-grid">
       <div class="contact-main reveal">
-        <p class="eyebrow"><span class="pulse-dot"></span> 05 · CONTACT</p>
+        <p class="eyebrow"><span class="pulse-dot"></span> 06 · CONTACT</p>
         <h2>도입·견적 문의</h2>
-        <p>H3C LinSeer MegaCube의 도입과 견적은 <strong>주식회사 와사비</strong>가 지원합니다. 스토리지 구성(1·2·4TB)과 수량(단일·듀얼), 활용 목적을 알려주시면 구성에 맞춰 안내해 드립니다.</p>
+        <p>H3C LinSeer MegaCube의 도입과 견적은 <strong>주식회사 와사비</strong>가 지원합니다. 통합 메모리 옵션(64GB / 128GB), 스토리지 구성(1·2·4TB), 수량(단일·듀얼), 활용 목적을 알려주시면 구성에 맞춰 안내해 드립니다.</p>
         <div class="want-list" aria-label="문의 시 알려주시면 좋은 정보">
+          <span>통합 메모리 옵션 (64GB / 128GB)</span>
           <span>희망 스토리지 (1TB / 2TB / 4TB)</span>
           <span>수량 (단일 1대 · 듀얼 2대)</span>
           <span>활용 시나리오</span>
@@ -545,7 +730,7 @@
           <div class="contact-row"><dt>주소</dt><dd>경기도 안양시 동안구 학의로 282 (관양동, 금강펜테리움 IT타워) B동 1519호 <span class="muted">(우편번호 14056)</span></dd></div>
           <div class="contact-row"><dt>팩스</dt><dd>031-463-4274</dd></div>
         </dl>
-        <p class="contact-foot-note">메일 문의 시 위 구성 선택기에서 고른 <b>스토리지 용량</b>과 <b>단일 / 듀얼 모드</b>가 메일 본문에 자동으로 들어갑니다. 가격은 공급 시점·구성에 따라 달라질 수 있어 페이지에 표시하지 않으며, 견적 상담으로 안내합니다.</p>
+        <p class="contact-foot-note">메일 문의 시 위 구성 선택기에서 고른 <b>통합 메모리 옵션(64GB / 128GB)</b>, <b>스토리지 용량</b>, <b>단일 / 듀얼 모드</b>가 메일 본문에 자동으로 들어갑니다. 가격은 공급 시점·구성에 따라 달라질 수 있어 페이지에 표시하지 않으며, 견적 상담으로 안내합니다.</p>
       </div>
     </div>
   </div>
@@ -553,11 +738,12 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>© 2026 <b>주식회사 와사비 (WASABI Co., Ltd)</b> · 경기도 안양시 동안구 학의로 282, 금강펜테리움 IT타워 B동 1519호 · TEL 031-463-4275 · FAX 031-463-4274<br />
-        H3C, LinSeer, NVIDIA, GB10, Grace Blackwell, NVLink, ConnectX, DGX는 각 사의 상표입니다. 본 페이지의 3D 모델은 실측 치수 기반 자체 제작 일러스트이며 실제 제품 외관과 다를 수 있습니다.</p>
+        H3C, LinSeer, NVIDIA, GB10, Grace Blackwell, NVLink, ConnectX, DGX는 각 사의 상표입니다. 본 페이지의 3D 모델은 실측 치수와 2026-12-24 실사 사진을 기준으로 자체 제작한 일러스트이며, 실물 사진은 실사 갤러리에서 확인하실 수 있습니다.</p>
       <div class="footer-links">
         <a href="#architecture">핵심 아키텍처</a>
         <a href="#compare">구성 비교</a>
         <a href="#specs">상세 스펙</a>
+        <a href="#gallery">실사 갤러리</a>
         <a href="https://www.wasabiot.com" target="_blank" rel="noopener">wasabiot.com</a>
         <a href="#top">맨 위로 ↑</a>
       </div>
@@ -566,6 +752,12 @@
 </section>
 
 </main>
+
+<!-- 실사 갤러리 확대 보기 (라이트박스) -->
+<dialog class="photo-lightbox" id="photoLightbox" aria-label="실물 사진 확대 보기">
+  <button type="button" class="pl-close" id="photoLightboxClose" aria-label="확대 사진 닫기">✕ 닫기</button>
+  <img src="assets/photos/front-hero.jpg" alt="" id="photoLightboxImg" />
+</dialog>
 
 <script src="assets/vendor/three.min.js"></script>
 <script>

@@ -20,10 +20,64 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  /* ------------------------------------------------------------ 실사 ↔ 3D 쇼캀이스 */
+  var hero3d = $('#hero3d');
+  var scTabs = $$('.sc-tab');
+  var photoSlides = $$('.photo-slide');
+  var showcase = 'photo-front';
+
+  function setShowcase(name, opts) {
+    opts = opts || {};
+    var valid = ['photo-front', 'photo-rear', 'photo-package', '3d'];
+    if (valid.indexOf(name) === -1) name = 'photo-front';
+    showcase = name;
+    if (hero3d) {
+      hero3d.setAttribute('data-showcase', name);
+      hero3d.setAttribute('data-mode', name === '3d' ? '3d' : 'photo');
+    }
+    scTabs.forEach(function (t) {
+      var on = t.getAttribute('data-showcase') === name;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    photoSlides.forEach(function (s) {
+      s.classList.toggle('is-active', s.getAttribute('data-slide') === name);
+    });
+    if (name === '3d' && MC3D.getState && MC3D.setPreset) {
+      // 3D 렌더 재개 + 지금 보이는 프리셋 유지
+      var st = MC3D.getState();
+      if (!st.fallback) MC3D.setPreset(st.preset || 'hero');
+    }
+    if (!opts.silent) {
+      window.dispatchEvent(new CustomEvent('mcshowcase:change', { detail: { mode: name } }));
+    }
+  }
+  scTabs.forEach(function (t) {
+    t.addEventListener('click', function () { setShowcase(t.getAttribute('data-showcase')); });
+    t.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+      ev.preventDefault();
+      var i = scTabs.indexOf(t);
+      var n = (i + (ev.key === 'ArrowRight' ? 1 : -1) + scTabs.length) % scTabs.length;
+      scTabs[n].focus();
+      setShowcase(scTabs[n].getAttribute('data-showcase'));
+    });
+  });
+  $$('[data-goto-showcase]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      setShowcase(el.getAttribute('data-goto-showcase') || '3d');
+    });
+  });
+  window.MCShowcase = {
+    setMode: setShowcase,
+    getMode: function () { return showcase; }
+  };
+  setShowcase('photo-front', { silent: true });
+
   /* ------------------------------------------------------------ 3D preset buttons */
   var HINTS = {
     hero: '드래그로 회전 · 휠/핀치로 확대 · 후면 포트 뷰에서 포트를 클릭하면 상세 설명이 열립니다',
-    front: '정면 뷰 — 벌집 통풍 그릴과 전면 LED. 드래그로 자유롭게 회전할 수 있습니다',
+    front: '정면 뷰 — 샴페인 골드 섀시, 사다리꼴 타공 그릴과 중앙 H3C 각인. 드래그로 자유롭게 회전할 수 있습니다',
     rear: '후면 포트 뷰 — 포트를 클릭하거나 오른쪽 목록에서 선택해 사양을 확인하세요',
     top: '상단/측면 뷰 — 150 × 150 × 50.5 mm, 두께 50.5 mm의 알루미늄 섀시',
     inner: '내부 아키텍처(개념도) — GB10·통합 메모리·ConnectX-7. 실제 회로 배치와 다른 자체 제작 도식입니다',
@@ -79,11 +133,11 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   syncAutoUI(!reduce);
 
-  // 아키텍처 카드 → 3D 프리셋으로 이동
-  var hero3d = $('#hero3d');
+  // 아키텍처 카드 → 3D 탭 전환 후 해당 프리셋으로 이동
   $$('.arch-view').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var name = btn.getAttribute('data-goto-preset');
+      setShowcase('3d', { silent: true });
       if (MC3D.setPreset) MC3D.setPreset(name);
       syncPresetUI(name);
       var target = hero3d || $('#hero');
@@ -106,7 +160,7 @@
       var label = document.createElement('strong');
       label.textContent = p.name.replace(' 포트 ①', ' ①').replace(' 포트 ②', ' ②');
       var meta = document.createElement('span');
-      meta.textContent = p.id === 'qsfp1' || p.id === 'qsfp2' ? '200G' : p.id === 'usbc' ? '4×' : p.id === 'power' ? 'DC' : p.id === 'hdmi' ? '2.1a' : '10G';
+      meta.textContent = p.short || '';
       b.appendChild(label); b.appendChild(meta);
       b.addEventListener('click', function () {
         if (MC3D.selectPort) MC3D.selectPort(p.id);
@@ -130,8 +184,8 @@
   var panels = $$('.cmp-panel');
   var modeNote = $('#cmpModeNote');
   var NOTES = {
-    single: '선택: 단일 1대 — 최대 200B 추론 · 128GB 통합 메모리',
-    dual: '선택: 듀얼 캐스케이드 2대 — 최대 405B 추론 · 통합 메모리 256GB(128GB × 2)'
+    single: '선택: 단일 1대 — 64GB / 128GB 통합 메모리 옵션 · 최대 200B 추론(128GB 기준)',
+    dual: '선택: 듀얼 캐스케이드 2대 — 통합 메모리 128GB(64GB×2) / 256GB(128GB×2) 옵션 · 최대 405B 추론(128GB×2 기준)'
   };
   function setMode(m) {
     mode = (m === 'dual') ? 'dual' : 'single';
@@ -198,21 +252,33 @@
   }
   if (slider) slider.addEventListener('input', updateSim);
 
-  /* ------------------------------------------------------------ storage configurator + quote mailto */
+  /* ------------------------------------------------------------ memory / storage configurator + quote mailto */
+  var memory = '128GB';
+  var memoryBtns = $$('.mem-option');
+  memoryBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      memory = b.getAttribute('data-memory') || memory;
+      memoryBtns.forEach(function (x) {
+        x.setAttribute('aria-checked', x === b ? 'true' : 'false');
+      });
+      updateQuote();
+    });
+  });
+
   var storage = '4TB';
-  var storageBtns = $$('.storage-option');
+  var storageBtns = $$('.storage-option[data-storage]');
   var quoteSummary = $('#quoteSummary');
   var quoteMailto = $('#quoteMailto');
   var contactMailto = $('#contactMailto');
 
   function buildMailto() {
     var modeTxt = mode === 'dual' ? '듀얼 캐스케이드 2대 (+ 200G 케이블·트랜시버)' : '단일 1대';
-    var subject = '[견적 문의] H3C LinSeer MegaCube 도입 (' + storage + ' NVMe · ' + (mode === 'dual' ? '듀얼 2대' : '단일 1대') + ')';
+    var subject = '[견적 문의] H3C LinSeer MegaCube 도입 (' + memory + ' · ' + storage + ' NVMe · ' + (mode === 'dual' ? '듀얼 2대' : '단일 1대') + ')';
     var body = [
       '안녕하세요.',
       'H3C LinSeer MegaCube 도입과 견적을 문의드립니다.',
       '',
-      '- 희망 구성: H3C LinSeer MegaCube / 스토리지 ' + storage + ' NVMe M.2',
+      '- 희망 구성: H3C LinSeer MegaCube / 통합 메모리 ' + memory + ' LPDDR5x / 스토리지 ' + storage + ' NVMe M.2',
       '- 수량: ' + modeTxt,
       '- 활용 목적: ',
       '- 도입 시기: ',
@@ -227,7 +293,7 @@
 
   function updateQuote() {
     if (quoteSummary) {
-      quoteSummary.innerHTML = 'H3C LinSeer MegaCube · <em>' + storage + ' NVMe M.2</em> · <em>' + (mode === 'dual' ? '듀얼 캐스케이드 2대' : '단일 1대') + '</em>';
+      quoteSummary.innerHTML = 'H3C LinSeer MegaCube · <em>' + memory + ' LPDDR5x</em> · <em>' + storage + ' NVMe M.2</em> · <em>' + (mode === 'dual' ? '듀얼 캐스케이드 2대' : '단일 1대') + '</em>';
     }
     var href = buildMailto();
     if (quoteMailto) quoteMailto.setAttribute('href', href);
@@ -269,6 +335,23 @@
       document.body.removeChild(ta);
       if (cb) cb();
     } catch (e) { /* 무시 */ }
+  }
+
+  /* ------------------------------------------------------------ 사진 확대 라이트박스 */
+  var lightbox = $('#photoLightbox');
+  var lightboxImg = $('#photoLightboxImg');
+  var lightboxClose = $('#photoLightboxClose');
+  if (lightbox && lightboxImg) {
+    $$('.zoomable').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        lightboxImg.src = btn.getAttribute('data-zoom') || '';
+        lightboxImg.alt = btn.getAttribute('data-zoom-alt') || 'H3C LinSeer MegaCube 실물 사진 확대';
+        if (lightbox.showModal) lightbox.showModal();
+        else window.open(lightboxImg.src, '_blank', 'noopener');
+      });
+    });
+    if (lightboxClose) lightboxClose.addEventListener('click', function () { lightbox.close(); });
+    lightbox.addEventListener('click', function (ev) { if (ev.target === lightbox) lightbox.close(); });
   }
 
   /* ------------------------------------------------------------ reveal on scroll */
